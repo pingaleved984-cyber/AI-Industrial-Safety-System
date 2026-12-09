@@ -143,3 +143,61 @@ def test_monitor_safe_worker_logs_nothing():
     _, result = make_monitor(persons, ppe, saved).process(frame, "test")
     assert result.condition is None and result.risk_score == 0
     assert saved == []
+
+
+# ---------------------------------------------------------------- zone check point
+from ppe_detector import Worker  # noqa: E402
+from safety_monitor import zone_check_point  # noqa: E402
+
+
+def test_auto_uses_feet_when_visible():
+    worker = Worker(1, (100, 100, 200, 400), 0.9)          # frame height 480, feet visible
+    point, mode = zone_check_point(worker, "auto", 480)
+    assert mode == "foot" and point == (150.0, 400.0)
+
+
+def test_auto_uses_center_when_feet_cut_off():
+    worker = Worker(1, (100, 50, 500, 480), 0.9)           # box touches bottom edge (webcam close-up)
+    point, mode = zone_check_point(worker, "auto", 480)
+    assert mode == "center" and point == (300.0, 265.0)
+
+
+def test_forced_modes():
+    worker = Worker(1, (100, 50, 500, 480), 0.9)
+    assert zone_check_point(worker, "foot", 480)[1] == "foot"
+    assert zone_check_point(worker, "center", 480)[1] == "center"
+
+
+def test_webcam_close_up_now_triggers_zone():
+    # Person close to the camera, body centre inside the right-hand zone,
+    # box running off the bottom of the frame (the case seen on the laptop webcam).
+    frame = np.zeros((480, 640, 3), dtype=np.uint8)
+    persons = [person(300, 60, 640, 480)]
+    saved = []
+    _, result = make_monitor(persons, [], saved).process(frame, "camera:0")
+    assert result.zone_violation
+    assert saved[0]["incident_type"] == "RESTRICTED_ZONE"
+
+
+def test_webcam_close_up_outside_zone():
+    frame = np.zeros((480, 640, 3), dtype=np.uint8)
+    persons = [person(60, 60, 380, 480)]                    # centre x = 220 px (34 %)
+    saved = []
+    _, result = make_monitor(persons, [], saved).process(frame, "camera:0")
+    assert not result.zone_violation and saved == []
+
+
+# ---------------------------------------------------------------- draw-zone saving
+from config_loader import save_zone_polygon  # noqa: E402
+
+
+def test_save_zone_polygon_keeps_comments(tmp_path):
+    from config_loader import CONFIG_PATH
+    copy = tmp_path / "config.yaml"
+    copy.write_text(CONFIG_PATH.read_text(encoding="utf-8"), encoding="utf-8")
+    save_zone_polygon([(0.1, 0.2), (0.5, 0.2), (0.5, 0.8)], copy)
+    text = copy.read_text(encoding="utf-8")
+    assert "# Which point of a worker" in text                # comments kept
+    config = load_config(copy)
+    assert config["restricted_zone"]["polygon"] == [[0.1, 0.2], [0.5, 0.2], [0.5, 0.8]]
+    assert config["required_ppe"] == ["hardhat", "vest"]      # rest unchanged

@@ -17,7 +17,10 @@ DETECTION_FOLDER = Path(__file__).resolve().parent
 PROJECT_FOLDER = DETECTION_FOLDER.parent
 sys.path.insert(0, str(DETECTION_FOLDER))
 
-from database import DATABASE_PATH, get_all_incidents, initialize_database  # noqa: E402
+from live_status import read_live  # noqa: E402
+from database import (  # noqa: E402
+    DATABASE_PATH, SOURCE_TYPES, classify_source, get_all_incidents, initialize_database,
+)
 
 st.set_page_config(
     page_title="Industrial Safety Dashboard",
@@ -30,11 +33,13 @@ TYPE_COLOURS = {
     "Missing PPE": "#ff9f40",
     "Restricted zone": "#e8504d",
     "Zone + missing PPE": "#8b0000",
+    "Near machinery": "#7b3fbf",
 }
 TYPE_LABELS = {
     "RESTRICTED_ZONE": "Restricted zone",
     "PPE_VIOLATION": "Missing PPE",
     "ZONE_AND_PPE": "Zone + missing PPE",
+    "MACHINERY_PROXIMITY": "Near machinery",
 }
 
 
@@ -55,6 +60,7 @@ def load_incidents():
     frame["time"] = pd.to_datetime(frame["timestamp"].map(_parse_time))
     frame["date"] = frame["time"].dt.date
     frame["type_label"] = frame["incident_type"].map(TYPE_LABELS).fillna(frame["incident_type"])
+    frame["source_type"] = frame["source"].map(classify_source)
     return frame
 
 
@@ -81,6 +87,12 @@ except Exception as error:
 # Sidebar --------------------------------------------------------------------
 with st.sidebar:
     st.header("Filters")
+    present = [t for t in SOURCE_TYPES if t in set(all_incidents["source_type"])]
+    chosen_sources = st.multiselect(
+        "Data source", present, default=present,
+        help="Live camera = webcam runs; Image files / Video file = test inputs; "
+             "Earlier records = incidents logged before sources were recorded.",
+    )
     types = sorted(all_incidents["incident_type"].unique())
     chosen_types = st.multiselect(
         "Incident type", types, default=types,
@@ -105,7 +117,9 @@ with st.sidebar:
 
 def apply_filters(frame):
     filtered = frame[
-        frame["incident_type"].isin(chosen_types) & frame["risk_level"].isin(chosen_levels)
+        frame["incident_type"].isin(chosen_types)
+        & frame["risk_level"].isin(chosen_levels)
+        & frame["source_type"].isin(chosen_sources)
     ]
     if isinstance(date_range, (tuple, list)) and len(date_range) == 2:
         start, end = date_range
@@ -120,12 +134,13 @@ def live_section():
 
     # KPIs -----------------------------------------------------------------
     st.subheader("Safety overview")
-    c1, c2, c3, c4, c5 = st.columns(5)
+    c1, c2, c3, c4, c5, c6 = st.columns(6)
     c1.metric("Incidents", len(incidents))
     c2.metric("High risk", int((incidents["risk_level"] == "HIGH").sum()))
     c3.metric("PPE violations", int(incidents["incident_type"].isin(["PPE_VIOLATION", "ZONE_AND_PPE"]).sum()))
     c4.metric("Zone violations", int(incidents["incident_type"].isin(["RESTRICTED_ZONE", "ZONE_AND_PPE"]).sum()))
-    c5.metric("Today", int((incidents["date"] == today).sum()))
+    c5.metric("Near machinery", int(incidents["description"].str.contains("machinery", na=False).sum()))
+    c6.metric("Today", int((incidents["date"] == today).sum()))
     st.caption(f"Last updated {datetime.now().strftime('%H:%M:%S')}")
 
     if incidents.empty:
@@ -186,11 +201,11 @@ def live_section():
     st.subheader("Incident history")
     table = incidents[[
         "id", "time", "type_label", "risk_score", "risk_level",
-        "worker_count", "ppe_missing", "description", "source",
+        "worker_count", "ppe_missing", "description", "source_type", "source",
     ]].rename(columns={
         "id": "ID", "time": "Time", "type_label": "Type", "risk_score": "Risk score",
         "risk_level": "Risk level", "worker_count": "Workers", "ppe_missing": "Missing PPE",
-        "description": "Description", "source": "Source",
+        "description": "Description", "source_type": "Source", "source": "Input",
     })
     st.dataframe(
         table, hide_index=True, width="stretch",
@@ -223,5 +238,67 @@ def live_section():
                 caption=f"#{row['id']} {row['type_label']} · {row['risk_level']} · {row['time']:%H:%M:%S}",
             )
 
+
+LEVEL_COLOURS = {"HIGH": "red", "MEDIUM": "orange", "LOW": "green"}
+STATUS_TEXT = {
+    "ZONE_AND_PPE": "ALERT: worker without PPE in restricted zone",
+    "RESTRICTED_ZONE": "WARNING: worker in restricted zone",
+    "PPE_VIOLATION": "WARNING: missing PPE",
+    "MACHINERY_PROXIMITY": "WARNING: worker near heavy machinery",
+    "MACHINERY": "WARNING: worker near heavy machinery",
+}
+
+
+@st.fragment(run_every=timedelta(seconds=1) if auto_refresh else None)
+def live_panel():
+    status, frame, is_live = read_live()
+    header, badge = st.columns([4, 1])
+    header.subheader("Live monitor")
+    if is_live:
+        badge.success("● LIVE")
+    else:
+        badge.warning("○ OFFLINE")
+
+    if status is None:
+        st.info("The monitor is not running. Start it in another terminal with  "
+                "`python detection/yolo_camera.py`  and the live view appears here.")
+        return
+
+    left, right = st.columns([3, 2])
+    with left:
+        if frame:
+            caption = f"Source: {status.get('source')} · {status.get('updated', '')}"
+            if not is_live:
+                caption = "Last frame before the monitor stopped · " + caption
+            st.image(frame, caption=caption, width="stretch")
+    with right:
+        level = status.get("risk_level", "LOW")
+        colour = LEVEL_COLOURS.get(level, "gray")
+        st.markdown(f"### :{colour}[{level} RISK · {status.get('risk_score', 0)}/100]")
+        condition = status.get("condition")
+        for part in (condition or "").split("+"):
+            if part in STATUS_TEXT:
+                (st.error if level == "HIGH" else st.warning)(STATUS_TEXT[part])
+        if not condition:
+            st.success("Safety status: normal")
+        m1, m2, m3 = st.columns(3)
+        m1.metric("Workers", status.get("worker_count", 0))
+        m2.metric("In zone", status.get("workers_in_zone", 0))
+        m3.metric("FPS", status.get("fps") or "-")
+        workers = status.get("workers") or []
+        if workers:
+            table = pd.DataFrame(workers).rename(columns={
+                "id": "ID", "helmet": "Helmet", "vest": "Vest", "mask": "Mask",
+                "in_zone": "In zone", "seconds_in_zone": "Seconds in zone",
+                "near_machinery": "Near machinery",
+            })
+            if "Near machinery" in table and table["Near machinery"].isna().all():
+                table = table.drop(columns="Near machinery")
+            st.dataframe(table, hide_index=True, width="stretch")
+
+    st.divider()
+
+
+live_panel()
 
 live_section()

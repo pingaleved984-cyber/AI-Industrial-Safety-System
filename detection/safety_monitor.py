@@ -20,6 +20,7 @@ import numpy as np
 from config_loader import project_path
 from ppe_detector import ITEM_LABELS, unassigned_violations
 from risk_engine import calculate_risk
+from tracker import WorkerTracker
 
 # BGR colours
 GREEN = (0, 200, 0)
@@ -29,10 +30,12 @@ YELLOW = (0, 215, 255)
 WHITE = (255, 255, 255)
 
 INCIDENT_DESCRIPTIONS = {
-    "RESTRICTED_ZONE": "Worker detected in restricted zone",
-    "PPE_VIOLATION": "Worker missing required PPE",
-    "ZONE_AND_PPE": "Worker without required PPE inside restricted zone",
+    "RESTRICTED_ZONE": "entered the restricted zone",
+    "PPE_VIOLATION": "is missing required PPE",
+    "ZONE_AND_PPE": "entered the restricted zone without required PPE",
+    "MACHINERY_PROXIMITY": "came too close to heavy machinery",
 }
+PURPLE = (200, 60, 200)
 
 
 @dataclass
@@ -49,6 +52,11 @@ class FrameResult:
     incident_id: int = None        # set when an incident was logged this frame
     snapshot_path: str = None
     detections: list = field(default_factory=list)
+    orphan_missing: list = field(default_factory=list)
+    incident_ids: list = field(default_factory=list)
+    seconds_in_zone: float = 0.0
+    machines: list = field(default_factory=list)
+    workers_near_machinery: int = 0
 
     @property
     def worker_count(self):
@@ -61,18 +69,86 @@ def zone_to_pixels(polygon, width, height):
     )
 
 
+FEET_VISIBLE_EDGE = 0.97   # a box reaching below 97 % of the frame height has its feet cut off
+
+
+def zone_check_point(worker, mode, frame_height):
+    """Return (point, used_mode) - the point of the worker tested against the zone."""
+    if mode == "center":
+        return worker.center_point, "center"
+    if mode == "foot":
+        return worker.foot_point, "foot"
+    # auto: feet only when they are actually in the picture
+    if worker.box[3] >= FEET_VISIBLE_EDGE * frame_height:
+        return worker.center_point, "center"
+    return worker.foot_point, "foot"
+
+
 def point_in_zone(point, zone_pixels):
     return cv2.pointPolygonTest(zone_pixels, (float(point[0]), float(point[1])), False) >= 0
 
 
-def condition_for(zone_violation, ppe_violation):
+def condition_for(zone_violation, ppe_violation, near_machinery=False):
+    """
+    Name of the current condition. Being near machinery is added as a
+    "+MACHINERY" suffix to the main condition, or is a condition of its own.
+    """
     if zone_violation and ppe_violation:
-        return "ZONE_AND_PPE"
-    if zone_violation:
-        return "RESTRICTED_ZONE"
-    if ppe_violation:
-        return "PPE_VIOLATION"
-    return None
+        base = "ZONE_AND_PPE"
+    elif zone_violation:
+        base = "RESTRICTED_ZONE"
+    elif ppe_violation:
+        base = "PPE_VIOLATION"
+    else:
+        base = None
+    if near_machinery:
+        return f"{base}+MACHINERY" if base else "MACHINERY_PROXIMITY"
+    return base
+
+
+def incident_type_of(condition):
+    return condition.split("+")[0] if condition else None
+
+
+def box_gap(a, b):
+    """Shortest distance between two boxes in pixels (0 when they overlap)."""
+    dx = max(0.0, b[0] - a[2], a[0] - b[2])
+    dy = max(0.0, b[1] - a[3], a[1] - b[3])
+    return (dx * dx + dy * dy) ** 0.5
+
+
+def inside_fraction(inner, outer):
+    """Fraction of box `inner` that lies inside box `outer` (0 to 1)."""
+    ix1, iy1 = max(inner[0], outer[0]), max(inner[1], outer[1])
+    ix2, iy2 = min(inner[2], outer[2]), min(inner[3], outer[3])
+    inter = max(0.0, ix2 - ix1) * max(0.0, iy2 - iy1)
+    area = max(1e-6, (inner[2] - inner[0]) * (inner[3] - inner[1]))
+    return inter / area
+
+
+def nearest_machine(worker_box, machines, distance_ratio, operator_overlap=0.85):
+    """
+    Return the closest machine a worker is "too close" to, or None.
+    Distance is measured relative to the worker's height in the image, so
+    the rule works for near and far workers alike: with distance_ratio 0.5 a
+    worker is flagged when the gap to a machine is under half their height.
+    A person almost completely inside a machine's box AND with their feet
+    well above the machine's ground line (>= 20 % of its height) is treated
+    as its operator sitting in the cab, and is not flagged for that machine.
+    A person standing next to the machine has their feet near ground level.
+    """
+    height = max(1.0, worker_box[3] - worker_box[1])
+    best = None
+    for machine in machines:
+        machine_height = max(1.0, machine.box[3] - machine.box[1])
+        feet_above_ground = machine.box[3] - worker_box[3]
+        if (inside_fraction(worker_box, machine.box) >= operator_overlap
+                and feet_above_ground >= 0.2 * machine_height):
+            continue    # operator in the cab
+        gap = box_gap(worker_box, machine.box)
+        if gap <= distance_ratio * height and (best is None or gap < best[0]):
+            best = (gap, machine)
+    return best[1] if best else None
 
 
 class IncidentTracker:
@@ -123,23 +199,47 @@ class IncidentTracker:
 
 
 class SafetyMonitor:
-    def __init__(self, config, detector, save_incident=None, clock=time.monotonic):
+    def __init__(self, config, detector, save_incident=None, clock=time.monotonic, alert=None):
         self.config = config
         self.detector = detector
         self.required = list(config["required_ppe"])
         self.zone_name = config["restricted_zone"]["name"]
         self.zone_polygon = config["restricted_zone"]["polygon"]
+        self.check_mode = str(config["restricted_zone"].get("check_point", "auto")).lower()
+        if self.check_mode not in ("auto", "foot", "center"):
+            raise ValueError("restricted_zone.check_point must be auto, foot or center")
         inc = config["incidents"]
         self.tracker = IncidentTracker(inc["confirm_frames"], inc["cooldown_seconds"], clock)
         self.save_snapshots = bool(inc["save_snapshots"])
         self.snapshot_dir = project_path(inc["snapshot_dir"])
         self.save_incident = save_incident
+        self.alert = alert
         self.clock = clock
         self._zone_entered_at = None
+
+        tracking = config.get("tracking", {}) or {}
+        self.use_tracking = bool(tracking.get("enabled", True))
+        self.worker_tracker = WorkerTracker(
+            iou_threshold=float(tracking.get("iou_threshold", 0.3)),
+            max_missing=int(tracking.get("max_missing_frames", 15)),
+        )
+        mach = config.get("machinery", {}) or {}
+        self.machinery_enabled = bool(mach.get("enabled", True))
+        self.machinery_classes = set(mach.get("classes", []))
+        self.machinery_conf = float(mach.get("conf", 0.35))
+        self.machinery_ratio = float(mach.get("distance_ratio", 0.5))
+        self.operator_overlap = float(mach.get("operator_overlap", 0.85))
+        self._confirm = inc["confirm_frames"]
+        self._cooldown = inc["cooldown_seconds"]
+        self._tracks = []
+        # Violations seen without a matching person box (e.g. a head-only crop)
+        self.orphan_tracker = IncidentTracker(self._confirm, self._cooldown, clock)
 
     def reset(self):
         """Forget history (used between unrelated still images)."""
         self.tracker.reset()
+        self.orphan_tracker.reset()
+        self.worker_tracker.reset()
         self._zone_entered_at = None
 
     # ------------------------------------------------------------------ #
@@ -152,11 +252,23 @@ class SafetyMonitor:
         missing_items = set()
         ppe_violators = 0
         for worker in workers:
-            worker.in_zone = point_in_zone(worker.foot_point, zone_px)
+            point, _ = zone_check_point(worker, self.check_mode, height)
+            worker.zone_point = point
+            worker.in_zone = point_in_zone(point, zone_px)
             missing = worker.missing_items(self.required)
             if missing:
                 ppe_violators += 1
                 missing_items.update(missing)
+
+        machines = []
+        if self.machinery_enabled:
+            machines = [d for d in detections
+                        if d.class_name in self.machinery_classes and d.confidence >= self.machinery_conf]
+        for worker in workers:
+            machine = (nearest_machine(worker.box, machines, self.machinery_ratio, self.operator_overlap)
+                       if machines else None)
+            worker.near_machinery = machine.class_name if machine else None
+        near_count = sum(1 for w in workers if w.near_machinery)
 
         orphan_missing = unassigned_violations(unassigned, self.required)
         if orphan_missing:
@@ -167,7 +279,19 @@ class SafetyMonitor:
         zone_violation = workers_in_zone > 0
 
         now = self.clock()
-        if zone_violation:
+        if self.use_tracking:
+            # Per-person time in the zone
+            self._tracks = self.worker_tracker.update(workers)
+            for worker, track in zip(workers, self._tracks):
+                if worker.in_zone:
+                    if track.zone_since is None:
+                        track.zone_since = now
+                    worker.seconds_in_zone = now - track.zone_since
+                else:
+                    track.zone_since = None
+                    worker.seconds_in_zone = 0.0
+            seconds_in_zone = max((w.seconds_in_zone for w in workers), default=0.0)
+        elif zone_violation:
             if self._zone_entered_at is None:
                 self._zone_entered_at = now
             seconds_in_zone = now - self._zone_entered_at
@@ -182,6 +306,7 @@ class SafetyMonitor:
             ppe_violators=ppe_violators,
             workers_in_zone=workers_in_zone,
             seconds_in_zone=seconds_in_zone,
+            near_machinery=near_count > 0,
         )
 
         return FrameResult(
@@ -193,8 +318,12 @@ class SafetyMonitor:
             ppe_violators=ppe_violators,
             risk_score=score,
             risk_level=level,
-            condition=condition_for(zone_violation, bool(missing_items)),
+            condition=condition_for(zone_violation, bool(missing_items), near_count > 0),
             detections=detections,
+            machines=machines,
+            workers_near_machinery=near_count,
+            orphan_missing=sorted(set(orphan_missing)),
+            seconds_in_zone=seconds_in_zone,
         )
 
     # ------------------------------------------------------------------ #
@@ -203,30 +332,89 @@ class SafetyMonitor:
         result = self.analyse(frame)
         annotated = annotate(frame.copy(), result, self.required, self.zone_name, fps)
 
-        to_log = self.tracker.update(result.condition)
-        if to_log and self.save_incident is not None:
-            snapshot = self._save_snapshot(annotated, to_log) if self.save_snapshots else None
-            description = INCIDENT_DESCRIPTIONS[to_log]
-            if result.missing_items:
-                description += " (missing: " + ", ".join(
-                    ITEM_LABELS.get(i, i).lower() for i in sorted(result.missing_items)
-                ) + ")"
-            try:
-                result.incident_id = self.save_incident(
-                    incident_type=to_log,
-                    risk_score=result.risk_score,
-                    risk_level=result.risk_level,
-                    description=description,
-                    worker_count=result.worker_count,
-                    ppe_missing=sorted(result.missing_items) or None,
-                    snapshot_path=snapshot,
-                    source=source_label,
-                )
+        if self.use_tracking:
+            events = self._per_worker_events(result)
+        else:
+            to_log = self.tracker.update(result.condition)
+            events = [] if not to_log else [dict(
+                incident_type=incident_type_of(to_log),
+                machine=next((w.near_machinery for w in result.workers if w.near_machinery), None),
+                risk_score=result.risk_score,
+                risk_level=result.risk_level,
+                missing=sorted(result.missing_items),
+                who="Worker",
+            )]
+
+        if events and self.save_incident is not None:
+            snapshot = (self._save_snapshot(annotated, events[0]["incident_type"])
+                        if self.save_snapshots else None)
+            for event in events:
+                description = f'{event["who"]} {INCIDENT_DESCRIPTIONS[event["incident_type"]]}'
+                if event["missing"]:
+                    description += " (missing: " + ", ".join(
+                        ITEM_LABELS.get(i, i).lower() for i in event["missing"]
+                    ) + ")"
+                machine = event.get("machine")
+                if machine and event["incident_type"] == "MACHINERY_PROXIMITY":
+                    description += f" ({machine})"
+                elif machine:
+                    description += f", near heavy machinery ({machine})"
+                try:
+                    incident_id = self.save_incident(
+                        incident_type=event["incident_type"],
+                        risk_score=event["risk_score"],
+                        risk_level=event["risk_level"],
+                        description=description,
+                        worker_count=result.worker_count,
+                        ppe_missing=event["missing"] or None,
+                        snapshot_path=snapshot,
+                        source=source_label,
+                    )
+                except Exception as error:  # never stop monitoring because of the DB
+                    print("Could not save incident:", error)
+                    continue
+                result.incident_ids.append(incident_id)
+                result.incident_id = incident_id
                 result.snapshot_path = snapshot
-            except Exception as error:  # never stop monitoring because of the DB
-                print("Could not save incident:", error)
+                if self.alert is not None:
+                    try:
+                        self.alert(dict(event, id=incident_id, description=description,
+                                        snapshot_path=snapshot, source=source_label))
+                    except Exception as error:
+                        print("Alert failed:", error)
 
         return annotated, result
+
+    def _per_worker_events(self, result):
+        """One incident per person per violation, using each person's own history."""
+        events = []
+        for worker, track in zip(result.workers, self._tracks):
+            missing = worker.missing_items(self.required)
+            condition = condition_for(worker.in_zone, bool(missing), bool(worker.near_machinery))
+            history = track.state.get("incidents")
+            if history is None:
+                history = track.state["incidents"] = IncidentTracker(
+                    self._confirm, self._cooldown, self.clock)
+            to_log = history.update(condition)
+            if to_log:
+                score, level = calculate_risk(
+                    zone_violation=worker.in_zone,
+                    ppe_violation=bool(missing),
+                    missing_ppe=missing,
+                    seconds_in_zone=worker.seconds_in_zone,
+                    near_machinery=bool(worker.near_machinery),
+                )
+                events.append(dict(incident_type=incident_type_of(to_log), risk_score=score,
+                                   risk_level=level, missing=sorted(missing),
+                                   machine=worker.near_machinery,
+                                   who=f"Worker ID {worker.track_id}"))
+
+        orphan_condition = "PPE_VIOLATION" if result.orphan_missing else None
+        if self.orphan_tracker.update(orphan_condition):
+            score, level = calculate_risk(False, missing_ppe=result.orphan_missing)
+            events.append(dict(incident_type="PPE_VIOLATION", risk_score=score, risk_level=level,
+                               missing=list(result.orphan_missing), who="Unidentified worker"))
+        return events
 
     def _save_snapshot(self, image, incident_type):
         try:
@@ -270,26 +458,47 @@ def annotate(frame, result, required, zone_name="RESTRICTED ZONE", fps=None):
     cv2.putText(frame, zone_name, (int(zx), max(int(zy) - 8, int(20 * s))),
                 cv2.FONT_HERSHEY_SIMPLEX, font, zone_color, thick, cv2.LINE_AA)
 
+    # Heavy machinery
+    for machine in result.machines:
+        mx1, my1, mx2, my2 = map(int, machine.box)
+        cv2.rectangle(frame, (mx1, my1), (mx2, my2), PURPLE, box_thick)
+        _label(frame, machine.class_name.upper(), (mx1, my1 - 2), PURPLE, 0.45 * s, thick)
+
     # Workers
     for worker in result.workers:
         x1, y1, x2, y2 = map(int, worker.box)
         missing = worker.missing_items(required)
         unknown = [i for i in required if worker.status(i) == "unknown"]
-        if missing or worker.in_zone:
+        if missing or worker.in_zone or worker.near_machinery:
             color = RED
         elif unknown:
             color = YELLOW
         else:
             color = GREEN
         cv2.rectangle(frame, (x1, y1), (x2, y2), color, box_thick)
+        point = getattr(worker, "zone_point", None)
+        if point is not None:   # the point that is tested against the zone
+            cv2.circle(frame, (int(point[0]), int(point[1])), max(3, round(6 * s)), color, -1)
+            cv2.circle(frame, (int(point[0]), int(point[1])), max(3, round(6 * s)), WHITE, 1)
 
-        parts = [f"W{worker.worker_id}"]
+        tag = f"ID{worker.track_id}" if worker.track_id is not None else f"W{worker.worker_id}"
+        parts = [tag]
         for item in required:
             mark = {"worn": "OK", "missing": "NO", "unknown": "?"}[worker.status(item)]
             parts.append(f"{ITEM_LABELS[item]}:{mark}")
         _label(frame, " ".join(parts), (x1, y1 - 2), color, 0.45 * s, thick)
+        if worker.near_machinery:
+            machine = next((m for m in result.machines if m.class_name == worker.near_machinery), None)
+            if machine is not None:
+                wc = (int((x1 + x2) / 2), int((y1 + y2) / 2))
+                mc = (int((machine.box[0] + machine.box[2]) / 2), int((machine.box[1] + machine.box[3]) / 2))
+                cv2.line(frame, wc, mc, RED, box_thick)
+            _label(frame, f"NEAR {worker.near_machinery.upper()}", (x1, y1 + int(22 * s)), RED, 0.45 * s, thick)
         if worker.in_zone:
-            _label(frame, "IN ZONE", (x1, y2 - 4), RED, 0.45 * s, thick)
+            zone_text = "IN ZONE"
+            if worker.seconds_in_zone >= 1:
+                zone_text += f" {worker.seconds_in_zone:.0f}s"
+            _label(frame, zone_text, (x1, y2 - 4), RED, 0.45 * s, thick)
 
     # Status panel
     risk_color = {"HIGH": RED, "MEDIUM": ORANGE, "LOW": GREEN}[result.risk_level]
@@ -298,14 +507,17 @@ def annotate(frame, result, required, zone_name="RESTRICTED ZONE", fps=None):
         (f"Risk Score: {result.risk_score}/100", risk_color),
         (f"Risk Level: {result.risk_level}", risk_color),
     ]
-    if result.condition == "ZONE_AND_PPE":
+    base = incident_type_of(result.condition)
+    if base == "ZONE_AND_PPE":
         lines.append(("ALERT: NO PPE IN RESTRICTED ZONE", RED))
-    elif result.condition == "RESTRICTED_ZONE":
+    elif base == "RESTRICTED_ZONE":
         lines.append(("WARNING: RESTRICTED ZONE", RED))
-    elif result.condition == "PPE_VIOLATION":
+    elif base == "PPE_VIOLATION":
         missing = ", ".join(ITEM_LABELS[i] for i in sorted(result.missing_items))
         lines.append((f"WARNING: MISSING {missing}", ORANGE))
-    else:
+    if result.workers_near_machinery:
+        lines.append(("WARNING: WORKER NEAR MACHINERY", RED))
+    if result.condition is None:
         lines.append(("Safety Status: NORMAL", GREEN))
     if fps is not None:
         lines.append((f"FPS: {fps:.1f}", (200, 200, 200)))

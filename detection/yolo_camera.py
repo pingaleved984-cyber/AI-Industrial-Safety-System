@@ -7,6 +7,7 @@ Examples (run from the project folder, with the venv active):
     python detection/yolo_camera.py --source demo.mp4       # video file
     python detection/yolo_camera.py --source datasets/test/images   # folder of images
     python detection/yolo_camera.py --source demo.mp4 --save-video output.mp4
+    python detection/yolo_camera.py --draw-zone             # click a new restricted zone
 
 Press Q (or Esc) in the video window to stop.
 """
@@ -14,17 +15,22 @@ Press Q (or Esc) in the video window to stop.
 import argparse
 import sys
 import time
+from collections import deque
 from pathlib import Path
 
 import cv2
+import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from config_loader import load_config, project_path  # noqa: E402
+from config_loader import CONFIG_PATH, load_config, project_path, save_zone_polygon  # noqa: E402
+from alerts import AlertManager  # noqa: E402
 from database import initialize_database, save_incident  # noqa: E402
+from live_status import LiveWriter  # noqa: E402
 from ppe_detector import PPEDetector  # noqa: E402
 from safety_monitor import SafetyMonitor  # noqa: E402
 
+DEFAULT_WEIGHTS = "runs/ppe/safety_model/weights/best.pt"   # original CPU-trained model
 IMAGE_EXTENSIONS = {".jpg", ".jpeg", ".png", ".bmp", ".webp"}
 WINDOW = "Industrial Safety System"
 
@@ -42,6 +48,10 @@ def parse_args(argv=None):
                         help="stop after this many frames (0 = no limit)")
     parser.add_argument("--no-log", action="store_true",
                         help="do not write incidents to the database")
+    parser.add_argument("--no-alerts", action="store_true",
+                        help="turn off sound / Telegram alerts")
+    parser.add_argument("--draw-zone", action="store_true",
+                        help="click the corners of a new restricted zone before monitoring")
     return parser.parse_args(argv)
 
 
@@ -101,14 +111,98 @@ def frames_from_capture(kind, value, max_failed_reads):
         capture.release()
 
 
+def first_frame(kind, value):
+    """Grab one frame from the source to draw the zone on."""
+    if kind == "images":
+        return cv2.imread(str(value[0]))
+    capture = open_capture(kind, value)
+    frame = None
+    try:
+        for _ in range(10 if kind == "camera" else 1):   # let the camera adjust exposure
+            ok, grabbed = capture.read()
+            if ok:
+                frame = grabbed
+    finally:
+        capture.release()
+    return frame
+
+
+def draw_zone(frame, old_polygon):
+    """
+    Let the user click the corners of a new zone.
+    Left-click: add corner · Right-click / Backspace: undo · R: reset
+    Enter: save (3+ corners) · Esc: cancel.
+    Returns a list of normalised (x, y) points, or None if cancelled.
+    """
+    window = "Draw restricted zone"
+    h, w = frame.shape[:2]
+    points = []
+
+    def on_mouse(event, x, y, flags, param):
+        if event == cv2.EVENT_LBUTTONDOWN:
+            points.append((x, y))
+        elif event == cv2.EVENT_RBUTTONDOWN and points:
+            points.pop()
+
+    cv2.namedWindow(window)
+    cv2.setMouseCallback(window, on_mouse)
+    old = [(int(x * w), int(y * h)) for x, y in old_polygon]
+    help_lines = [
+        "Left-click: add corner   Right-click: undo   R: reset",
+        "Enter: save zone (3+ corners)   Esc: cancel",
+    ]
+
+    while True:
+        view = frame.copy()
+        if old:
+            cv2.polylines(view, [np.array(old, dtype=np.int32)], True, (160, 160, 160), 1)
+        if points:
+            pts = np.array(points, dtype=np.int32)
+            if len(points) >= 3:
+                fill = view.copy()
+                cv2.fillPoly(fill, [pts], (0, 0, 255))
+                view = cv2.addWeighted(fill, 0.25, view, 0.75, 0)
+            cv2.polylines(view, [pts], len(points) >= 3, (0, 0, 255), 2)
+            for px, py in points:
+                cv2.circle(view, (px, py), 5, (0, 0, 255), -1)
+        for i, text in enumerate(help_lines):
+            cv2.putText(view, text, (10, 25 + i * 24), cv2.FONT_HERSHEY_SIMPLEX, 0.55,
+                        (0, 0, 0), 4, cv2.LINE_AA)
+            cv2.putText(view, text, (10, 25 + i * 24), cv2.FONT_HERSHEY_SIMPLEX, 0.55,
+                        (255, 255, 255), 1, cv2.LINE_AA)
+        cv2.imshow(window, view)
+
+        key = cv2.waitKey(20) & 0xFF
+        if key in (13, 10) and len(points) >= 3:
+            cv2.destroyWindow(window)
+            return [(min(max(px / w, 0.0), 1.0), min(max(py / h, 0.0), 1.0)) for px, py in points]
+        if key == 27:
+            cv2.destroyWindow(window)
+            return None
+        if key in (ord("r"), ord("R")):
+            points.clear()
+        if key == 8 and points:
+            points.pop()
+        try:
+            if cv2.getWindowProperty(window, cv2.WND_PROP_VISIBLE) < 1:
+                return None
+        except cv2.error:
+            return None
+
+
 def main(argv=None):
     args = parse_args(argv)
     config = load_config(args.config) if args.config else load_config()
 
     weights = project_path(config["model"]["ppe_weights"])
     if not weights.exists():
-        print(f"PPE model not found: {weights}")
-        return 1
+        fallback = project_path(DEFAULT_WEIGHTS)
+        if fallback.exists():
+            print(f"PPE model not found: {weights}\nFalling back to the original model: {fallback}")
+            weights = fallback
+        else:
+            print(f"PPE model not found: {weights}")
+            return 1
 
     print("Loading PPE model:", weights)
     detector = PPEDetector(
@@ -122,21 +216,43 @@ def main(argv=None):
         initialize_database()
 
     kind, value = resolve_source(args.source)
+
+    if args.draw_zone:
+        if args.no_display:
+            print("--draw-zone needs a window; remove --no-display.")
+            return 1
+        frame = first_frame(kind, value)
+        if frame is None:
+            print("Could not read a frame to draw on.")
+            return 1
+        points = draw_zone(frame, config["restricted_zone"]["polygon"])
+        if points is None:
+            print("Zone drawing cancelled - keeping the current zone.")
+        else:
+            config_file = args.config or CONFIG_PATH
+            saved = save_zone_polygon(points, config_file)
+            config["restricted_zone"]["polygon"] = [list(p) for p in points]
+            print(f"New restricted zone saved to {config_file}: {saved}")
     if kind == "images":
         # Each still image is an independent scene: log at once, no cooldown
         config["incidents"]["confirm_frames"] = 1
         config["incidents"]["cooldown_seconds"] = 0
 
+    alert = None if (args.no_alerts or kind == "images") else AlertManager(config)
     monitor = SafetyMonitor(
-        config, detector, save_incident=None if args.no_log else save_incident
+        config, detector, save_incident=None if args.no_log else save_incident, alert=alert
     )
+
+    live_cfg = config["live"]
+    live = LiveWriter(live_cfg["interval_seconds"], live_cfg["max_width"]) \
+        if live_cfg.get("enabled", True) else None
 
     display = not args.no_display
     writer = None
     frame_count = 0
     incidents = 0
     fps = None
-    last_time = time.perf_counter()
+    frame_times = deque(maxlen=30)   # FPS over the last 30 frames (ignores model start-up)
     image_delay = int(config["camera"]["image_delay_ms"])
 
     if kind == "images":
@@ -158,16 +274,20 @@ def main(argv=None):
         for frame, label in frame_source:
             annotated, result = monitor.process(frame, source_label=label, fps=fps)
 
-            now = time.perf_counter()
-            instant = 1.0 / max(now - last_time, 1e-6)
-            fps = instant if fps is None else 0.9 * fps + 0.1 * instant
-            last_time = now
+            frame_times.append(time.perf_counter())
+            if len(frame_times) >= 3:
+                fps = (len(frame_times) - 1) / max(frame_times[-1] - frame_times[0], 1e-6)
 
             frame_count += 1
-            if result.incident_id:
-                incidents += 1
-                print(f"Incident saved: ID={result.incident_id} {result.condition} "
-                      f"Risk={result.risk_level} Score={result.risk_score} "
+            if live is not None:
+                try:
+                    live.update(annotated, result, label, fps, monitor.required)
+                except Exception as error:   # the dashboard feed must never stop monitoring
+                    print("Live feed update failed:", error)
+            if result.incident_ids:
+                incidents += len(result.incident_ids)
+                print(f"Incident(s) saved: IDs={result.incident_ids} {result.condition} "
+                      f"Frame risk={result.risk_level} {result.risk_score} "
                       f"Snapshot={result.snapshot_path}")
             if kind == "images":
                 missing = ", ".join(sorted(result.missing_items)) or "-"
@@ -199,6 +319,8 @@ def main(argv=None):
     except KeyboardInterrupt:
         pass
     finally:
+        if live is not None:
+            live.stop()
         if writer is not None:
             writer.release()
         if display:

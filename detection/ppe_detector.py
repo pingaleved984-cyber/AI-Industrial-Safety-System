@@ -44,12 +44,21 @@ class Worker:
     confidence: float
     ppe: dict = field(default_factory=dict)   # item -> "worn" | "missing"
     in_zone: bool = False
+    zone_point: tuple = None   # the point that was tested against the zone
+    track_id: int = None       # stable ID across frames (set by the tracker)
+    seconds_in_zone: float = 0.0
+    near_machinery: str = None   # class name of the machine the worker is too close to
 
     def status(self, item):
         return self.ppe.get(item, "unknown")
 
     def missing_items(self, required):
         return [item for item in required if self.ppe.get(item) == "missing"]
+
+    @property
+    def center_point(self):
+        x1, y1, x2, y2 = self.box
+        return ((x1 + x2) / 2.0, (y1 + y2) / 2.0)
 
     @property
     def foot_point(self):

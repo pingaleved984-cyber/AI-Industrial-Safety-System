@@ -21,3 +21,20 @@ detection/snapshots/
 detection/*_backup.db
 *.mp4
 _original_backup/
+
+# Private alert credentials - never commit
+detection/alerts_secrets.yaml
+
+# Archives (dataset zip for Colab, downloaded results)
+*.zip
+
+# Live dashboard hand-off files
+detection/live/
+
+# Unfinished YOLO11s run, Colab validation output, large training images
+runs/ppe/ppe_v2_s/
+runs/ppe/detect/
+runs/ppe/*/val_batch*.jpg
+runs/ppe/*/train_batch*.jpg
+runs/compare/
+runs/data_compare.yaml

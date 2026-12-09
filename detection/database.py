@@ -24,6 +24,22 @@ ALL_COLUMNS = [
 ]
 
 
+SOURCE_TYPES = ["Live camera", "Video file", "Image files", "Earlier records"]
+VIDEO_EXTENSIONS = (".mp4", ".avi", ".mov", ".mkv", ".wmv", ".m4v")
+
+
+def classify_source(source):
+    """Group the raw 'source' value of an incident for filtering."""
+    if source is None or str(source).strip() in ("", "nan", "None"):
+        return "Earlier records"
+    text = str(source)
+    if text.startswith("camera"):
+        return "Live camera"
+    if text.lower().endswith(VIDEO_EXTENSIONS):
+        return "Video file"
+    return "Image files"
+
+
 def _connect():
     return sqlite3.connect(DATABASE_PATH)
 

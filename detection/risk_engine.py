@@ -14,6 +14,7 @@ Score components (capped at 100):
     Each extra worker with a PPE violation ........... +10 (max +20)
     Each extra worker inside the zone ................ +5  (max +15)
     Zone occupied for 10 s or more ................... +10
+    Worker close to heavy machinery .................. 40
 
 Levels:  score >= 70 HIGH,  >= 40 MEDIUM,  otherwise LOW.
 """
@@ -24,6 +25,7 @@ GENERIC_PPE_POINTS = 40
 EXTRA_PPE_WORKER_POINTS, EXTRA_PPE_WORKER_CAP = 10, 20
 EXTRA_ZONE_WORKER_POINTS, EXTRA_ZONE_WORKER_CAP = 5, 15
 DWELL_SECONDS, DWELL_POINTS = 10.0, 10
+MACHINERY_POINTS = 40
 
 HIGH_THRESHOLD = 70
 MEDIUM_THRESHOLD = 40
@@ -44,6 +46,7 @@ def calculate_risk(
     ppe_violators=None,
     workers_in_zone=None,
     seconds_in_zone=0.0,
+    near_machinery=False,
 ):
     """
     zone_violation  : bool, someone is inside the restricted zone
@@ -52,6 +55,7 @@ def calculate_risk(
     ppe_violators   : number of workers with a PPE violation
     workers_in_zone : number of workers inside the restricted zone
     seconds_in_zone : how long the zone has been continuously occupied
+    near_machinery  : a worker is too close to an excavator, truck, loader, etc.
     """
     risk_score = 0
 
@@ -77,6 +81,9 @@ def calculate_risk(
             EXTRA_PPE_WORKER_CAP,
         )
 
+    if near_machinery:
+        risk_score += MACHINERY_POINTS
+
     risk_score = min(risk_score, 100)
     return risk_score, classify_risk(risk_score)
 
@@ -89,6 +96,8 @@ if __name__ == "__main__":
         ("No vest", dict(zone_violation=False, missing_ppe=["vest"])),
         ("No helmet + vest", dict(zone_violation=False, missing_ppe=["hardhat", "vest"])),
         ("Zone + no helmet", dict(zone_violation=True, missing_ppe=["hardhat"])),
+        ("Near machinery", dict(zone_violation=False, near_machinery=True)),
+        ("Machinery + no helmet", dict(zone_violation=False, near_machinery=True, missing_ppe=["hardhat"])),
     ]
     for label, kwargs in examples:
         score, level = calculate_risk(**kwargs)

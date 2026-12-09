@@ -2,10 +2,11 @@
 # Paths are relative to the project folder.
 
 model:
-  ppe_weights: runs/ppe/safety_model/weights/best.pt   # trained 25-class PPE model
+  # GPU-retrained model (test mAP50 0.537). Original CPU model: runs/ppe/safety_model/weights/best.pt
+  ppe_weights: runs/ppe/ppe_v2_n/weights/best.pt
   person_conf: 0.35        # minimum confidence for a Person box
   ppe_conf: 0.30           # minimum confidence for PPE / NO-PPE boxes
-  imgsz: 640
+  imgsz: 480              # 480 = ~40 % faster on CPU (test mAP50 0.491); 640 = most accurate (0.538)
 
 # PPE items every worker must wear. Allowed: hardhat, vest, mask
 required_ppe: [hardhat, vest]
@@ -14,6 +15,12 @@ required_ppe: [hardhat, vest]
 # Default matches the original rectangle: x 55-95 %, y 25-90 %.
 restricted_zone:
   name: RESTRICTED ZONE
+  # Which point of a worker is tested against the zone:
+  #   foot   - bottom-centre of the box (best for a fixed CCTV view of the floor)
+  #   center - middle of the box (best for a close-up laptop webcam)
+  #   auto   - foot when the feet are visible, otherwise center
+  check_point: auto
+  # Draw a new zone with:  python detection/yolo_camera.py --draw-zone
   polygon: [[0.55, 0.25], [0.95, 0.25], [0.95, 0.90], [0.55, 0.90]]
 
 incidents:
@@ -21,6 +28,30 @@ incidents:
   cooldown_seconds: 10       # minimum gap between two incidents of the same type
   save_snapshots: true
   snapshot_dir: detection/snapshots
+
+tracking:
+  enabled: true              # give each worker a stable ID across frames
+  iou_threshold: 0.3         # minimum box overlap to treat two boxes as the same person
+  max_missing_frames: 15     # forget a person after this many frames unseen
+
+alerts:
+  min_level: HIGH            # alert for incidents at or above this level (LOW / MEDIUM / HIGH)
+  sound: true                # beep on this computer
+  telegram: true            # photo alert to your phone - needs detection/alerts_secrets.yaml
+  min_seconds_between: 30    # avoid alert spam
+
+live:
+  enabled: true              # show the camera feed live on the dashboard
+  interval_seconds: 0.5      # how often the dashboard picture is updated
+  max_width: 960
+
+machinery:
+  enabled: true              # flag workers who come too close to heavy machinery
+  classes: [Excavator, wheel loader, dump truck, machinery, truck, semi, trailer,
+            truck and trailer, bus, vehicle]
+  conf: 0.35                 # minimum detection confidence for a machine
+  distance_ratio: 0.5        # "too close" = gap smaller than half the worker's height
+  operator_overlap: 0.85     # a person inside the machine box, feet up in the cab = operator
 
 camera:
   max_failed_reads: 30       # consecutive failed reads before reconnecting / stopping

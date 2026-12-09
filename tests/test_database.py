@@ -63,3 +63,13 @@ def test_migration_keeps_existing_rows(temp_db):
     assert rows[0]["worker_count"] is None
     columns = {r[1] for r in sqlite3.connect(temp_db).execute("PRAGMA table_info(incidents)")}
     assert {"worker_count", "ppe_missing", "snapshot_path", "source"} <= columns
+
+
+@pytest.mark.parametrize("source, expected", [
+    (None, "Earlier records"),
+    ("camera:0", "Live camera"),
+    ("C:/videos/site.mp4", "Video file"),
+    ("youtube-34_jpg.rf.978cd.jpg", "Image files"),
+])
+def test_classify_source(source, expected):
+    assert database.classify_source(source) == expected
