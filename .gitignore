@@ -38,3 +38,7 @@ runs/ppe/*/val_batch*.jpg
 runs/ppe/*/train_batch*.jpg
 runs/compare/
 runs/data_compare.yaml
+
+# Local helper files (not part of the project)
+publish_updates.bat
+profile_README.md

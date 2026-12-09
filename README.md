@@ -175,6 +175,10 @@ From then on, every HIGH-risk incident sends its snapshot to your phone, at most
 - The zone is a fixed area of the image, so it is only meaningful when the camera does not move, as with a wall-mounted CCTV camera.
 - Next steps: object tracking for per-worker dwell time, multiple zones, and sound or messaging alerts.
 
+## Licence
+
+Code: [MIT](LICENSE). Dataset: see below.
+
 ## Dataset licence
 
 The dataset comes from Roboflow Universe under CC BY 4.0. Dataset images are not included in this repository.
