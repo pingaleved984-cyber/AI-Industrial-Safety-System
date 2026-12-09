@@ -27,7 +27,7 @@ DEFAULTS = {
         "save_snapshots": True,
         "snapshot_dir": "detection/snapshots",
     },
-    "camera": {"max_failed_reads": 30, "image_delay_ms": 1500},
+    "camera": {"max_failed_reads": 30, "image_delay_ms": 1500, "max_input_width": 1280},
     "tracking": {"enabled": True, "iou_threshold": 0.3, "max_missing_frames": 15},
     "alerts": {"min_level": "HIGH", "sound": True, "telegram": False, "min_seconds_between": 30},
     "live": {"enabled": True, "interval_seconds": 0.5, "max_width": 960},
@@ -38,6 +38,15 @@ DEFAULTS = {
         "conf": 0.35,
         "distance_ratio": 0.5,
         "operator_overlap": 0.85,
+    },
+    "ai": {
+        "enabled": False,                 # turned on by: python setup_ai.py
+        "model": "gemini-flash-lite-latest",
+        "verify_min_level": "LOW",        # verify every incident (rate-limited)
+        "block_alerts_on_reject": True,   # no phone alert when the AI says "false alarm"
+        "max_requests_per_minute": 10,    # stay inside the free quota
+        "timeout_seconds": 45,
+        "queue_size": 20,
     },
 }
 

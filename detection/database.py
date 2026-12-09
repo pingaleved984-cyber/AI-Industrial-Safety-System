@@ -16,6 +16,8 @@ EXTRA_COLUMNS = {
     "ppe_missing": "TEXT",
     "snapshot_path": "TEXT",
     "source": "TEXT",
+    "ai_verdict": "TEXT",   # confirmed / rejected / uncertain / error (AI check)
+    "ai_note": "TEXT",      # the AI's one-sentence explanation
 }
 
 ALL_COLUMNS = [
@@ -118,6 +120,18 @@ def save_incident(
     connection.close()
 
     return incident_id
+
+
+def update_ai_result(incident_id, verdict, note):
+    """Store the AI verification result of an incident."""
+
+    connection = _connect()
+    connection.execute(
+        "UPDATE incidents SET ai_verdict = ?, ai_note = ? WHERE id = ?",
+        (verdict, note, int(incident_id)),
+    )
+    connection.commit()
+    connection.close()
 
 
 def get_recent_incidents(limit=10):

@@ -43,6 +43,15 @@ TYPE_LABELS = {
 }
 
 
+AI_LABELS = {
+    "confirmed": "Confirmed by AI",
+    "rejected": "False alarm (AI)",
+    "uncertain": "AI unsure",
+    "error": "AI check failed",
+}
+AI_COLOURS = {"confirmed": "red", "rejected": "green", "uncertain": "orange", "error": "gray"}
+
+
 def _parse_time(value):
     try:
         return datetime.fromisoformat(value).replace(tzinfo=None)
@@ -56,7 +65,9 @@ def load_incidents():
     frame = pd.DataFrame(rows, columns=[
         "id", "timestamp", "incident_type", "risk_score", "risk_level",
         "description", "worker_count", "ppe_missing", "snapshot_path", "source",
+        "ai_verdict", "ai_note",
     ])
+    frame["ai_label"] = frame["ai_verdict"].map(AI_LABELS).fillna("Not checked")
     frame["time"] = pd.to_datetime(frame["timestamp"].map(_parse_time))
     frame["date"] = frame["time"].dt.date
     frame["type_label"] = frame["incident_type"].map(TYPE_LABELS).fillna(frame["incident_type"])
@@ -99,6 +110,13 @@ with st.sidebar:
         format_func=lambda t: TYPE_LABELS.get(t, t),
     )
     chosen_levels = st.multiselect("Risk level", LEVEL_ORDER, default=LEVEL_ORDER)
+    ai_present = [a for a in [*AI_LABELS.values(), "Not checked"]
+                  if a in set(all_incidents["ai_label"])]
+    chosen_ai = st.multiselect(
+        "AI check", ai_present, default=ai_present,
+        help="Result of the second-stage AI (Gemini) check. Untick "
+             "'False alarm (AI)' to hide incidents the AI rejected.",
+    )
 
     if all_incidents["time"].notna().any():
         first = all_incidents["time"].min().date()
@@ -120,6 +138,7 @@ def apply_filters(frame):
         frame["incident_type"].isin(chosen_types)
         & frame["risk_level"].isin(chosen_levels)
         & frame["source_type"].isin(chosen_sources)
+        & frame["ai_label"].isin(chosen_ai)
     ]
     if isinstance(date_range, (tuple, list)) and len(date_range) == 2:
         start, end = date_range
@@ -141,6 +160,15 @@ def live_section():
     c4.metric("Zone violations", int(incidents["incident_type"].isin(["RESTRICTED_ZONE", "ZONE_AND_PPE"]).sum()))
     c5.metric("Near machinery", int(incidents["description"].str.contains("machinery", na=False).sum()))
     c6.metric("Today", int((incidents["date"] == today).sum()))
+    checked = incidents[incidents["ai_verdict"].isin(["confirmed", "rejected", "uncertain"])]
+    if not checked.empty:
+        a1, a2, a3, a4 = st.columns(4)
+        a1.metric("AI-verified incidents", len(checked))
+        a2.metric("Confirmed by AI", int((checked["ai_verdict"] == "confirmed").sum()))
+        a3.metric("False alarms caught", int((checked["ai_verdict"] == "rejected").sum()),
+                  help="Incidents the AI (Gemini) judged to be false detections - "
+                       "no phone alert was sent for these.")
+        a4.metric("AI unsure", int((checked["ai_verdict"] == "uncertain").sum()))
     st.caption(f"Last updated {datetime.now().strftime('%H:%M:%S')}")
 
     if incidents.empty:
@@ -164,6 +192,11 @@ def live_section():
             st.write(f"Workers in frame: {int(latest['worker_count'])}")
         if isinstance(latest["ppe_missing"], str):
             st.write(f"Missing PPE: {latest['ppe_missing']}")
+        if isinstance(latest["ai_verdict"], str):
+            colour = AI_COLOURS.get(latest["ai_verdict"], "gray")
+            st.markdown(f"**AI check:** :{colour}[**{latest['ai_label']}**]")
+            if isinstance(latest["ai_note"], str):
+                st.caption(latest["ai_note"])
     with right:
         image = snapshot_file(latest["snapshot_path"])
         if image:
@@ -201,11 +234,13 @@ def live_section():
     st.subheader("Incident history")
     table = incidents[[
         "id", "time", "type_label", "risk_score", "risk_level",
-        "worker_count", "ppe_missing", "description", "source_type", "source",
+        "worker_count", "ppe_missing", "description", "ai_label", "ai_note",
+        "source_type", "source",
     ]].rename(columns={
         "id": "ID", "time": "Time", "type_label": "Type", "risk_score": "Risk score",
         "risk_level": "Risk level", "worker_count": "Workers", "ppe_missing": "Missing PPE",
-        "description": "Description", "source_type": "Source", "source": "Input",
+        "description": "Description", "ai_label": "AI check", "ai_note": "AI explanation",
+        "source_type": "Source", "source": "Input",
     })
     st.dataframe(
         table, hide_index=True, width="stretch",
@@ -235,7 +270,8 @@ def live_section():
         for i, (row, path) in enumerate(with_images):
             columns[i % 3].image(
                 str(path), width="stretch",
-                caption=f"#{row['id']} {row['type_label']} · {row['risk_level']} · {row['time']:%H:%M:%S}",
+                caption=f"#{row['id']} {row['type_label']} · {row['risk_level']} · {row['time']:%H:%M:%S}"
+                        + (f" · {row['ai_label']}" if isinstance(row["ai_verdict"], str) else ""),
             )
 
 

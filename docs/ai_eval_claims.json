@@ -1,0 +1,2642 @@
+[
+ {
+  "key": "000005_jpg.rf.1bb99d3b4ae42335e2225f5a04c63246.jpg|0|vest",
+  "image": "000005_jpg.rf.1bb99d3b4ae42335e2225f5a04c63246.jpg",
+  "box": [
+   11.5,
+   59.4,
+   102.6,
+   239.0
+  ],
+  "item": "vest",
+  "yolo": "unknown",
+  "truth": "missing",
+  "ai_person": true,
+  "ai": "not_visible"
+ },
+ {
+  "key": "002551_jpg.rf.5bd738572ebd5247f4e9e0fffa3f6e9d.jpg|0|hardhat",
+  "image": "002551_jpg.rf.5bd738572ebd5247f4e9e0fffa3f6e9d.jpg",
+  "box": [
+   0.0,
+   29.5,
+   43.1,
+   142.7
+  ],
+  "item": "hardhat",
+  "yolo": "unknown",
+  "truth": "worn",
+  "ai_person": true,
+  "ai": "worn"
+ },
+ {
+  "key": "002551_jpg.rf.5bd738572ebd5247f4e9e0fffa3f6e9d.jpg|0|vest",
+  "image": "002551_jpg.rf.5bd738572ebd5247f4e9e0fffa3f6e9d.jpg",
+  "box": [
+   0.0,
+   29.5,
+   43.1,
+   142.7
+  ],
+  "item": "vest",
+  "yolo": "missing",
+  "truth": "missing",
+  "ai_person": true,
+  "ai": "missing"
+ },
+ {
+  "key": "002551_jpg.rf.5bd738572ebd5247f4e9e0fffa3f6e9d.jpg|1|vest",
+  "image": "002551_jpg.rf.5bd738572ebd5247f4e9e0fffa3f6e9d.jpg",
+  "box": [
+   69.6,
+   56.6,
+   104.7,
+   132.0
+  ],
+  "item": "vest",
+  "yolo": "missing",
+  "truth": "missing",
+  "ai_person": true,
+  "ai": "missing"
+ },
+ {
+  "key": "002551_jpg.rf.5bd738572ebd5247f4e9e0fffa3f6e9d.jpg|2|vest",
+  "image": "002551_jpg.rf.5bd738572ebd5247f4e9e0fffa3f6e9d.jpg",
+  "box": [
+   146.6,
+   13.7,
+   300.5,
+   299.5
+  ],
+  "item": "vest",
+  "yolo": "missing",
+  "truth": "missing",
+  "ai_person": true,
+  "ai": "missing"
+ },
+ {
+  "key": "004063_jpg.rf.e2460e728566ccae753f61eb6229365b.jpg|0|vest",
+  "image": "004063_jpg.rf.e2460e728566ccae753f61eb6229365b.jpg",
+  "box": [
+   3.6,
+   112.9,
+   148.2,
+   333.0
+  ],
+  "item": "vest",
+  "yolo": "missing",
+  "truth": "missing",
+  "ai_person": true,
+  "ai": "missing"
+ },
+ {
+  "key": "004063_jpg.rf.e2460e728566ccae753f61eb6229365b.jpg|1|vest",
+  "image": "004063_jpg.rf.e2460e728566ccae753f61eb6229365b.jpg",
+  "box": [
+   145.0,
+   143.9,
+   206.5,
+   332.0
+  ],
+  "item": "vest",
+  "yolo": "missing",
+  "truth": "missing",
+  "ai_person": true,
+  "ai": "missing"
+ },
+ {
+  "key": "004063_jpg.rf.e2460e728566ccae753f61eb6229365b.jpg|2|vest",
+  "image": "004063_jpg.rf.e2460e728566ccae753f61eb6229365b.jpg",
+  "box": [
+   220.8,
+   224.6,
+   249.0,
+   311.9
+  ],
+  "item": "vest",
+  "yolo": "unknown",
+  "truth": "missing",
+  "ai_person": true,
+  "ai": "missing"
+ },
+ {
+  "key": "004063_jpg.rf.e2460e728566ccae753f61eb6229365b.jpg|4|hardhat",
+  "image": "004063_jpg.rf.e2460e728566ccae753f61eb6229365b.jpg",
+  "box": [
+   391.0,
+   224.2,
+   423.9,
+   311.1
+  ],
+  "item": "hardhat",
+  "yolo": "unknown",
+  "truth": "missing",
+  "ai_person": true,
+  "ai": "missing"
+ },
+ {
+  "key": "004063_jpg.rf.e2460e728566ccae753f61eb6229365b.jpg|4|vest",
+  "image": "004063_jpg.rf.e2460e728566ccae753f61eb6229365b.jpg",
+  "box": [
+   391.0,
+   224.2,
+   423.9,
+   311.1
+  ],
+  "item": "vest",
+  "yolo": "missing",
+  "truth": "missing",
+  "ai_person": true,
+  "ai": "missing"
+ },
+ {
+  "key": "004763_jpg.rf.410a4625a19f79c7d8f150bc563e2142.jpg|0|vest",
+  "image": "004763_jpg.rf.410a4625a19f79c7d8f150bc563e2142.jpg",
+  "box": [
+   0.3,
+   25.0,
+   246.2,
+   286.0
+  ],
+  "item": "vest",
+  "yolo": "missing",
+  "truth": "missing",
+  "ai_person": true,
+  "ai": "missing"
+ },
+ {
+  "key": "004763_jpg.rf.410a4625a19f79c7d8f150bc563e2142.jpg|1|vest",
+  "image": "004763_jpg.rf.410a4625a19f79c7d8f150bc563e2142.jpg",
+  "box": [
+   147.2,
+   57.6,
+   251.0,
+   284.9
+  ],
+  "item": "vest",
+  "yolo": "missing",
+  "truth": "missing",
+  "ai_person": true,
+  "ai": "not_visible"
+ },
+ {
+  "key": "004763_jpg.rf.410a4625a19f79c7d8f150bc563e2142.jpg|2|vest",
+  "image": "004763_jpg.rf.410a4625a19f79c7d8f150bc563e2142.jpg",
+  "box": [
+   248.7,
+   34.0,
+   418.8,
+   285.5
+  ],
+  "item": "vest",
+  "yolo": "missing",
+  "truth": "missing",
+  "ai_person": true,
+  "ai": "missing"
+ },
+ {
+  "key": "006463_jpg.rf.c79ffd2fa1b5f38b20014cb1e244f23b.jpg|0|vest",
+  "image": "006463_jpg.rf.c79ffd2fa1b5f38b20014cb1e244f23b.jpg",
+  "box": [
+   34.3,
+   119.6,
+   108.8,
+   332.0
+  ],
+  "item": "vest",
+  "yolo": "missing",
+  "truth": "missing",
+  "ai_person": true,
+  "ai": "missing"
+ },
+ {
+  "key": "006463_jpg.rf.c79ffd2fa1b5f38b20014cb1e244f23b.jpg|1|vest",
+  "image": "006463_jpg.rf.c79ffd2fa1b5f38b20014cb1e244f23b.jpg",
+  "box": [
+   97.9,
+   139.1,
+   152.0,
+   305.1
+  ],
+  "item": "vest",
+  "yolo": "missing",
+  "truth": "missing",
+  "ai_person": true,
+  "ai": "missing"
+ },
+ {
+  "key": "006463_jpg.rf.c79ffd2fa1b5f38b20014cb1e244f23b.jpg|2|hardhat",
+  "image": "006463_jpg.rf.c79ffd2fa1b5f38b20014cb1e244f23b.jpg",
+  "box": [
+   161.3,
+   125.7,
+   220.2,
+   330.1
+  ],
+  "item": "hardhat",
+  "yolo": "unknown",
+  "truth": "worn",
+  "ai_person": true,
+  "ai": "worn"
+ },
+ {
+  "key": "006463_jpg.rf.c79ffd2fa1b5f38b20014cb1e244f23b.jpg|2|vest",
+  "image": "006463_jpg.rf.c79ffd2fa1b5f38b20014cb1e244f23b.jpg",
+  "box": [
+   161.3,
+   125.7,
+   220.2,
+   330.1
+  ],
+  "item": "vest",
+  "yolo": "unknown",
+  "truth": "missing",
+  "ai_person": true,
+  "ai": "missing"
+ },
+ {
+  "key": "006463_jpg.rf.c79ffd2fa1b5f38b20014cb1e244f23b.jpg|3|vest",
+  "image": "006463_jpg.rf.c79ffd2fa1b5f38b20014cb1e244f23b.jpg",
+  "box": [
+   173.4,
+   128.8,
+   227.1,
+   331.9
+  ],
+  "item": "vest",
+  "yolo": "missing",
+  "truth": "no_person_label",
+  "ai_person": true,
+  "ai": "missing"
+ },
+ {
+  "key": "006463_jpg.rf.c79ffd2fa1b5f38b20014cb1e244f23b.jpg|4|vest",
+  "image": "006463_jpg.rf.c79ffd2fa1b5f38b20014cb1e244f23b.jpg",
+  "box": [
+   208.0,
+   130.3,
+   263.6,
+   321.6
+  ],
+  "item": "vest",
+  "yolo": "missing",
+  "truth": "missing",
+  "ai_person": true,
+  "ai": "missing"
+ },
+ {
+  "key": "006463_jpg.rf.c79ffd2fa1b5f38b20014cb1e244f23b.jpg|5|vest",
+  "image": "006463_jpg.rf.c79ffd2fa1b5f38b20014cb1e244f23b.jpg",
+  "box": [
+   277.6,
+   135.9,
+   332.2,
+   321.5
+  ],
+  "item": "vest",
+  "yolo": "missing",
+  "truth": "missing",
+  "ai_person": true,
+  "ai": "missing"
+ },
+ {
+  "key": "006463_jpg.rf.c79ffd2fa1b5f38b20014cb1e244f23b.jpg|7|vest",
+  "image": "006463_jpg.rf.c79ffd2fa1b5f38b20014cb1e244f23b.jpg",
+  "box": [
+   369.3,
+   145.7,
+   400.5,
+   290.8
+  ],
+  "item": "vest",
+  "yolo": "unknown",
+  "truth": "missing",
+  "ai_person": true,
+  "ai": "missing"
+ },
+ {
+  "key": "006463_jpg.rf.c79ffd2fa1b5f38b20014cb1e244f23b.jpg|8|vest",
+  "image": "006463_jpg.rf.c79ffd2fa1b5f38b20014cb1e244f23b.jpg",
+  "box": [
+   381.7,
+   136.9,
+   448.6,
+   331.8
+  ],
+  "item": "vest",
+  "yolo": "missing",
+  "truth": "unknown",
+  "ai_person": true,
+  "ai": "missing"
+ },
+ {
+  "key": "006463_jpg.rf.c79ffd2fa1b5f38b20014cb1e244f23b.jpg|9|vest",
+  "image": "006463_jpg.rf.c79ffd2fa1b5f38b20014cb1e244f23b.jpg",
+  "box": [
+   465.3,
+   165.7,
+   499.8,
+   259.7
+  ],
+  "item": "vest",
+  "yolo": "missing",
+  "truth": "missing",
+  "ai_person": true,
+  "ai": "missing"
+ },
+ {
+  "key": "006672_jpg.rf.04540d5f9c660a0db331f7c7986f7646.jpg|2|vest",
+  "image": "006672_jpg.rf.04540d5f9c660a0db331f7c7986f7646.jpg",
+  "box": [
+   220.7,
+   207.2,
+   265.6,
+   333.0
+  ],
+  "item": "vest",
+  "yolo": "unknown",
+  "truth": "worn",
+  "ai_person": true,
+  "ai": "worn"
+ },
+ {
+  "key": "006672_jpg.rf.04540d5f9c660a0db331f7c7986f7646.jpg|3|hardhat",
+  "image": "006672_jpg.rf.04540d5f9c660a0db331f7c7986f7646.jpg",
+  "box": [
+   221.8,
+   206.6,
+   312.7,
+   333.0
+  ],
+  "item": "hardhat",
+  "yolo": "unknown",
+  "truth": "worn",
+  "ai_person": true,
+  "ai": "worn"
+ },
+ {
+  "key": "006672_jpg.rf.04540d5f9c660a0db331f7c7986f7646.jpg|3|vest",
+  "image": "006672_jpg.rf.04540d5f9c660a0db331f7c7986f7646.jpg",
+  "box": [
+   221.8,
+   206.6,
+   312.7,
+   333.0
+  ],
+  "item": "vest",
+  "yolo": "unknown",
+  "truth": "worn",
+  "ai_person": true,
+  "ai": "worn"
+ },
+ {
+  "key": "0_jpg.rf.c3156a99ab5544d119ea41e81d77353b.jpg|0|hardhat",
+  "image": "0_jpg.rf.c3156a99ab5544d119ea41e81d77353b.jpg",
+  "box": [
+   89.2,
+   204.4,
+   112.8,
+   267.8
+  ],
+  "item": "hardhat",
+  "yolo": "unknown",
+  "truth": "worn",
+  "ai_person": true,
+  "ai": "missing"
+ },
+ {
+  "key": "0_jpg.rf.c3156a99ab5544d119ea41e81d77353b.jpg|1|hardhat",
+  "image": "0_jpg.rf.c3156a99ab5544d119ea41e81d77353b.jpg",
+  "box": [
+   108.9,
+   203.9,
+   138.7,
+   282.5
+  ],
+  "item": "hardhat",
+  "yolo": "unknown",
+  "truth": "unknown",
+  "ai_person": true,
+  "ai": "worn"
+ },
+ {
+  "key": "0_jpg.rf.c3156a99ab5544d119ea41e81d77353b.jpg|1|vest",
+  "image": "0_jpg.rf.c3156a99ab5544d119ea41e81d77353b.jpg",
+  "box": [
+   108.9,
+   203.9,
+   138.7,
+   282.5
+  ],
+  "item": "vest",
+  "yolo": "unknown",
+  "truth": "unknown",
+  "ai_person": true,
+  "ai": "missing"
+ },
+ {
+  "key": "0_jpg.rf.c3156a99ab5544d119ea41e81d77353b.jpg|2|vest",
+  "image": "0_jpg.rf.c3156a99ab5544d119ea41e81d77353b.jpg",
+  "box": [
+   110.8,
+   201.9,
+   138.4,
+   261.8
+  ],
+  "item": "vest",
+  "yolo": "unknown",
+  "truth": "worn",
+  "ai_person": true,
+  "ai": "missing"
+ },
+ {
+  "key": "2008_008320_jpg.rf.0fe5381e498ddc788258ef9477be5f31.jpg|0|hardhat",
+  "image": "2008_008320_jpg.rf.0fe5381e498ddc788258ef9477be5f31.jpg",
+  "box": [
+   141.0,
+   49.8,
+   283.4,
+   304.5
+  ],
+  "item": "hardhat",
+  "yolo": "missing",
+  "truth": "missing",
+  "ai_person": true,
+  "ai": "missing"
+ },
+ {
+  "key": "2008_008320_jpg.rf.0fe5381e498ddc788258ef9477be5f31.jpg|0|vest",
+  "image": "2008_008320_jpg.rf.0fe5381e498ddc788258ef9477be5f31.jpg",
+  "box": [
+   141.0,
+   49.8,
+   283.4,
+   304.5
+  ],
+  "item": "vest",
+  "yolo": "missing",
+  "truth": "worn",
+  "ai_person": true,
+  "ai": "missing"
+ },
+ {
+  "key": "2008_008320_jpg.rf.0fe5381e498ddc788258ef9477be5f31.jpg|1|hardhat",
+  "image": "2008_008320_jpg.rf.0fe5381e498ddc788258ef9477be5f31.jpg",
+  "box": [
+   169.4,
+   0.0,
+   204.1,
+   34.2
+  ],
+  "item": "hardhat",
+  "yolo": "unknown",
+  "truth": "unknown",
+  "ai_person": true,
+  "ai": "not_visible"
+ },
+ {
+  "key": "2008_008320_jpg.rf.0fe5381e498ddc788258ef9477be5f31.jpg|1|vest",
+  "image": "2008_008320_jpg.rf.0fe5381e498ddc788258ef9477be5f31.jpg",
+  "box": [
+   169.4,
+   0.0,
+   204.1,
+   34.2
+  ],
+  "item": "vest",
+  "yolo": "unknown",
+  "truth": "unknown",
+  "ai_person": true,
+  "ai": "not_visible"
+ },
+ {
+  "key": "2008_008519_jpg.rf.1e6fe32d178d6af7efa825f1fad669ef.jpg|0|hardhat",
+  "image": "2008_008519_jpg.rf.1e6fe32d178d6af7efa825f1fad669ef.jpg",
+  "box": [
+   16.9,
+   179.1,
+   59.0,
+   305.5
+  ],
+  "item": "hardhat",
+  "yolo": "unknown",
+  "truth": "worn",
+  "ai_person": true,
+  "ai": "worn"
+ },
+ {
+  "key": "2008_008519_jpg.rf.1e6fe32d178d6af7efa825f1fad669ef.jpg|1|hardhat",
+  "image": "2008_008519_jpg.rf.1e6fe32d178d6af7efa825f1fad669ef.jpg",
+  "box": [
+   45.0,
+   178.0,
+   80.1,
+   302.1
+  ],
+  "item": "hardhat",
+  "yolo": "unknown",
+  "truth": "no_person_label",
+  "ai_person": true,
+  "ai": "worn"
+ },
+ {
+  "key": "2009_000059_jpg.rf.4a881325a091f387dabd9432e00997c2.jpg|0|hardhat",
+  "image": "2009_000059_jpg.rf.4a881325a091f387dabd9432e00997c2.jpg",
+  "box": [
+   123.2,
+   69.8,
+   349.0,
+   302.7
+  ],
+  "item": "hardhat",
+  "yolo": "missing",
+  "truth": "missing",
+  "ai_person": true,
+  "ai": "missing"
+ },
+ {
+  "key": "2009_000059_jpg.rf.4a881325a091f387dabd9432e00997c2.jpg|0|vest",
+  "image": "2009_000059_jpg.rf.4a881325a091f387dabd9432e00997c2.jpg",
+  "box": [
+   123.2,
+   69.8,
+   349.0,
+   302.7
+  ],
+  "item": "vest",
+  "yolo": "missing",
+  "truth": "missing",
+  "ai_person": true,
+  "ai": "missing"
+ },
+ {
+  "key": "2009_000496_jpg.rf.7584e95cbd415eb7f38d2c206bfbabff.jpg|0|hardhat",
+  "image": "2009_000496_jpg.rf.7584e95cbd415eb7f38d2c206bfbabff.jpg",
+  "box": [
+   0.0,
+   0.0,
+   127.1,
+   62.3
+  ],
+  "item": "hardhat",
+  "yolo": "unknown",
+  "truth": "no_person_label",
+  "ai_person": true,
+  "ai": "not_visible"
+ },
+ {
+  "key": "2009_000496_jpg.rf.7584e95cbd415eb7f38d2c206bfbabff.jpg|0|vest",
+  "image": "2009_000496_jpg.rf.7584e95cbd415eb7f38d2c206bfbabff.jpg",
+  "box": [
+   0.0,
+   0.0,
+   127.1,
+   62.3
+  ],
+  "item": "vest",
+  "yolo": "unknown",
+  "truth": "no_person_label",
+  "ai_person": true,
+  "ai": "not_visible"
+ },
+ {
+  "key": "2009_000496_jpg.rf.7584e95cbd415eb7f38d2c206bfbabff.jpg|1|hardhat",
+  "image": "2009_000496_jpg.rf.7584e95cbd415eb7f38d2c206bfbabff.jpg",
+  "box": [
+   69.6,
+   0.0,
+   401.7,
+   351.1
+  ],
+  "item": "hardhat",
+  "yolo": "unknown",
+  "truth": "no_person_label",
+  "ai_person": false,
+  "ai": "not_visible"
+ },
+ {
+  "key": "2009_000496_jpg.rf.7584e95cbd415eb7f38d2c206bfbabff.jpg|1|vest",
+  "image": "2009_000496_jpg.rf.7584e95cbd415eb7f38d2c206bfbabff.jpg",
+  "box": [
+   69.6,
+   0.0,
+   401.7,
+   351.1
+  ],
+  "item": "vest",
+  "yolo": "unknown",
+  "truth": "no_person_label",
+  "ai_person": false,
+  "ai": "not_visible"
+ },
+ {
+  "key": "2009_000496_jpg.rf.7584e95cbd415eb7f38d2c206bfbabff.jpg|2|hardhat",
+  "image": "2009_000496_jpg.rf.7584e95cbd415eb7f38d2c206bfbabff.jpg",
+  "box": [
+   79.1,
+   0.8,
+   182.7,
+   55.7
+  ],
+  "item": "hardhat",
+  "yolo": "unknown",
+  "truth": "unknown",
+  "ai_person": true,
+  "ai": "not_visible"
+ },
+ {
+  "key": "2009_000496_jpg.rf.7584e95cbd415eb7f38d2c206bfbabff.jpg|2|vest",
+  "image": "2009_000496_jpg.rf.7584e95cbd415eb7f38d2c206bfbabff.jpg",
+  "box": [
+   79.1,
+   0.8,
+   182.7,
+   55.7
+  ],
+  "item": "vest",
+  "yolo": "unknown",
+  "truth": "unknown",
+  "ai_person": true,
+  "ai": "not_visible"
+ },
+ {
+  "key": "2009_000496_jpg.rf.7584e95cbd415eb7f38d2c206bfbabff.jpg|3|hardhat",
+  "image": "2009_000496_jpg.rf.7584e95cbd415eb7f38d2c206bfbabff.jpg",
+  "box": [
+   282.7,
+   0.9,
+   499.5,
+   330.3
+  ],
+  "item": "hardhat",
+  "yolo": "unknown",
+  "truth": "unknown",
+  "ai_person": true,
+  "ai": "not_visible"
+ },
+ {
+  "key": "2009_000496_jpg.rf.7584e95cbd415eb7f38d2c206bfbabff.jpg|3|vest",
+  "image": "2009_000496_jpg.rf.7584e95cbd415eb7f38d2c206bfbabff.jpg",
+  "box": [
+   282.7,
+   0.9,
+   499.5,
+   330.3
+  ],
+  "item": "vest",
+  "yolo": "unknown",
+  "truth": "unknown",
+  "ai_person": true,
+  "ai": "not_visible"
+ },
+ {
+  "key": "777_jpg.rf.5c44b1fb7e427997829786484bb0bdfd.jpg|0|hardhat",
+  "image": "777_jpg.rf.5c44b1fb7e427997829786484bb0bdfd.jpg",
+  "box": [
+   33.1,
+   84.2,
+   43.2,
+   115.9
+  ],
+  "item": "hardhat",
+  "yolo": "unknown",
+  "truth": "missing",
+  "ai_person": false,
+  "ai": "not_visible"
+ },
+ {
+  "key": "777_jpg.rf.5c44b1fb7e427997829786484bb0bdfd.jpg|0|vest",
+  "image": "777_jpg.rf.5c44b1fb7e427997829786484bb0bdfd.jpg",
+  "box": [
+   33.1,
+   84.2,
+   43.2,
+   115.9
+  ],
+  "item": "vest",
+  "yolo": "unknown",
+  "truth": "missing",
+  "ai_person": false,
+  "ai": "not_visible"
+ },
+ {
+  "key": "777_jpg.rf.5c44b1fb7e427997829786484bb0bdfd.jpg|1|hardhat",
+  "image": "777_jpg.rf.5c44b1fb7e427997829786484bb0bdfd.jpg",
+  "box": [
+   42.0,
+   79.7,
+   52.6,
+   111.0
+  ],
+  "item": "hardhat",
+  "yolo": "unknown",
+  "truth": "missing",
+  "ai_person": true,
+  "ai": "not_visible"
+ },
+ {
+  "key": "777_jpg.rf.5c44b1fb7e427997829786484bb0bdfd.jpg|1|vest",
+  "image": "777_jpg.rf.5c44b1fb7e427997829786484bb0bdfd.jpg",
+  "box": [
+   42.0,
+   79.7,
+   52.6,
+   111.0
+  ],
+  "item": "vest",
+  "yolo": "unknown",
+  "truth": "missing",
+  "ai_person": true,
+  "ai": "worn"
+ },
+ {
+  "key": "bookstore_44_08_flickr_jpg.rf.e06e411fa8efb553189971f534477b46.jpg|0|vest",
+  "image": "bookstore_44_08_flickr_jpg.rf.e06e411fa8efb553189971f534477b46.jpg",
+  "box": [
+   159.1,
+   134.1,
+   248.7,
+   451.0
+  ],
+  "item": "vest",
+  "yolo": "missing",
+  "truth": "no_person_label",
+  "ai_person": false,
+  "ai": "missing"
+ },
+ {
+  "key": "class1_150_jpg.rf.cb4c32efab60a03504eb3d286c89bfcd.jpg|0|vest",
+  "image": "class1_150_jpg.rf.cb4c32efab60a03504eb3d286c89bfcd.jpg",
+  "box": [
+   488.2,
+   1499.8,
+   1100.5,
+   2762.9
+  ],
+  "item": "vest",
+  "yolo": "missing",
+  "truth": "missing",
+  "ai_person": true,
+  "ai": "missing"
+ },
+ {
+  "key": "class1_150_jpg.rf.cb4c32efab60a03504eb3d286c89bfcd.jpg|1|hardhat",
+  "image": "class1_150_jpg.rf.cb4c32efab60a03504eb3d286c89bfcd.jpg",
+  "box": [
+   1071.4,
+   9.6,
+   1922.1,
+   1870.0
+  ],
+  "item": "hardhat",
+  "yolo": "missing",
+  "truth": "missing",
+  "ai_person": true,
+  "ai": "missing"
+ },
+ {
+  "key": "class1_150_jpg.rf.cb4c32efab60a03504eb3d286c89bfcd.jpg|1|vest",
+  "image": "class1_150_jpg.rf.cb4c32efab60a03504eb3d286c89bfcd.jpg",
+  "box": [
+   1071.4,
+   9.6,
+   1922.1,
+   1870.0
+  ],
+  "item": "vest",
+  "yolo": "missing",
+  "truth": "missing",
+  "ai_person": true,
+  "ai": "missing"
+ },
+ {
+  "key": "class2_131_jpg.rf.17b004aaca2dd1e0bc3d1eab342d2dda.jpg|0|hardhat",
+  "image": "class2_131_jpg.rf.17b004aaca2dd1e0bc3d1eab342d2dda.jpg",
+  "box": [
+   310.8,
+   77.5,
+   619.7,
+   744.6
+  ],
+  "item": "hardhat",
+  "yolo": "unknown",
+  "truth": "missing",
+  "ai_person": true,
+  "ai": "missing"
+ },
+ {
+  "key": "class2_131_jpg.rf.17b004aaca2dd1e0bc3d1eab342d2dda.jpg|0|vest",
+  "image": "class2_131_jpg.rf.17b004aaca2dd1e0bc3d1eab342d2dda.jpg",
+  "box": [
+   310.8,
+   77.5,
+   619.7,
+   744.6
+  ],
+  "item": "vest",
+  "yolo": "unknown",
+  "truth": "missing",
+  "ai_person": true,
+  "ai": "missing"
+ },
+ {
+  "key": "class2_145_jpg.rf.454be2683cab3bc65ced5950a1599026.jpg|0|hardhat",
+  "image": "class2_145_jpg.rf.454be2683cab3bc65ced5950a1599026.jpg",
+  "box": [
+   251.8,
+   105.0,
+   729.0,
+   915.8
+  ],
+  "item": "hardhat",
+  "yolo": "missing",
+  "truth": "missing",
+  "ai_person": true,
+  "ai": "missing"
+ },
+ {
+  "key": "class2_145_jpg.rf.454be2683cab3bc65ced5950a1599026.jpg|0|vest",
+  "image": "class2_145_jpg.rf.454be2683cab3bc65ced5950a1599026.jpg",
+  "box": [
+   251.8,
+   105.0,
+   729.0,
+   915.8
+  ],
+  "item": "vest",
+  "yolo": "missing",
+  "truth": "missing",
+  "ai_person": true,
+  "ai": "missing"
+ },
+ {
+  "key": "class2_145_jpg.rf.454be2683cab3bc65ced5950a1599026.jpg|1|hardhat",
+  "image": "class2_145_jpg.rf.454be2683cab3bc65ced5950a1599026.jpg",
+  "box": [
+   819.9,
+   505.1,
+   1080.0,
+   1205.9
+  ],
+  "item": "hardhat",
+  "yolo": "missing",
+  "truth": "missing",
+  "ai_person": true,
+  "ai": "missing"
+ },
+ {
+  "key": "class2_145_jpg.rf.454be2683cab3bc65ced5950a1599026.jpg|1|vest",
+  "image": "class2_145_jpg.rf.454be2683cab3bc65ced5950a1599026.jpg",
+  "box": [
+   819.9,
+   505.1,
+   1080.0,
+   1205.9
+  ],
+  "item": "vest",
+  "yolo": "missing",
+  "truth": "missing",
+  "ai_person": true,
+  "ai": "missing"
+ },
+ {
+  "key": "Image36_jpg.rf.1c2e0fcc187a895b54db2c8cd5e28559.jpg|0|hardhat",
+  "image": "Image36_jpg.rf.1c2e0fcc187a895b54db2c8cd5e28559.jpg",
+  "box": [
+   0.0,
+   166.3,
+   33.8,
+   254.6
+  ],
+  "item": "hardhat",
+  "yolo": "unknown",
+  "truth": "no_person_label",
+  "ai_person": false,
+  "ai": "not_visible"
+ },
+ {
+  "key": "Image36_jpg.rf.1c2e0fcc187a895b54db2c8cd5e28559.jpg|0|vest",
+  "image": "Image36_jpg.rf.1c2e0fcc187a895b54db2c8cd5e28559.jpg",
+  "box": [
+   0.0,
+   166.3,
+   33.8,
+   254.6
+  ],
+  "item": "vest",
+  "yolo": "unknown",
+  "truth": "no_person_label",
+  "ai_person": false,
+  "ai": "not_visible"
+ },
+ {
+  "key": "Image36_jpg.rf.1c2e0fcc187a895b54db2c8cd5e28559.jpg|1|hardhat",
+  "image": "Image36_jpg.rf.1c2e0fcc187a895b54db2c8cd5e28559.jpg",
+  "box": [
+   0.7,
+   0.0,
+   172.6,
+   165.7
+  ],
+  "item": "hardhat",
+  "yolo": "unknown",
+  "truth": "unknown",
+  "ai_person": true,
+  "ai": "not_visible"
+ },
+ {
+  "key": "Image36_jpg.rf.1c2e0fcc187a895b54db2c8cd5e28559.jpg|1|vest",
+  "image": "Image36_jpg.rf.1c2e0fcc187a895b54db2c8cd5e28559.jpg",
+  "box": [
+   0.7,
+   0.0,
+   172.6,
+   165.7
+  ],
+  "item": "vest",
+  "yolo": "unknown",
+  "truth": "missing",
+  "ai_person": true,
+  "ai": "worn"
+ },
+ {
+  "key": "Image36_jpg.rf.1c2e0fcc187a895b54db2c8cd5e28559.jpg|2|hardhat",
+  "image": "Image36_jpg.rf.1c2e0fcc187a895b54db2c8cd5e28559.jpg",
+  "box": [
+   18.8,
+   200.1,
+   169.1,
+   400.7
+  ],
+  "item": "hardhat",
+  "yolo": "unknown",
+  "truth": "unknown",
+  "ai_person": true,
+  "ai": "not_visible"
+ },
+ {
+  "key": "Image36_jpg.rf.1c2e0fcc187a895b54db2c8cd5e28559.jpg|2|vest",
+  "image": "Image36_jpg.rf.1c2e0fcc187a895b54db2c8cd5e28559.jpg",
+  "box": [
+   18.8,
+   200.1,
+   169.1,
+   400.7
+  ],
+  "item": "vest",
+  "yolo": "missing",
+  "truth": "missing",
+  "ai_person": true,
+  "ai": "missing"
+ },
+ {
+  "key": "Image36_jpg.rf.1c2e0fcc187a895b54db2c8cd5e28559.jpg|3|hardhat",
+  "image": "Image36_jpg.rf.1c2e0fcc187a895b54db2c8cd5e28559.jpg",
+  "box": [
+   21.4,
+   255.9,
+   169.3,
+   397.1
+  ],
+  "item": "hardhat",
+  "yolo": "unknown",
+  "truth": "no_person_label",
+  "ai_person": true,
+  "ai": "not_visible"
+ },
+ {
+  "key": "Image36_jpg.rf.1c2e0fcc187a895b54db2c8cd5e28559.jpg|3|vest",
+  "image": "Image36_jpg.rf.1c2e0fcc187a895b54db2c8cd5e28559.jpg",
+  "box": [
+   21.4,
+   255.9,
+   169.3,
+   397.1
+  ],
+  "item": "vest",
+  "yolo": "missing",
+  "truth": "no_person_label",
+  "ai_person": true,
+  "ai": "not_visible"
+ },
+ {
+  "key": "Image36_jpg.rf.1c2e0fcc187a895b54db2c8cd5e28559.jpg|4|hardhat",
+  "image": "Image36_jpg.rf.1c2e0fcc187a895b54db2c8cd5e28559.jpg",
+  "box": [
+   171.7,
+   0.0,
+   415.4,
+   166.2
+  ],
+  "item": "hardhat",
+  "yolo": "unknown",
+  "truth": "no_person_label",
+  "ai_person": true,
+  "ai": "worn"
+ },
+ {
+  "key": "Image36_jpg.rf.1c2e0fcc187a895b54db2c8cd5e28559.jpg|4|vest",
+  "image": "Image36_jpg.rf.1c2e0fcc187a895b54db2c8cd5e28559.jpg",
+  "box": [
+   171.7,
+   0.0,
+   415.4,
+   166.2
+  ],
+  "item": "vest",
+  "yolo": "missing",
+  "truth": "no_person_label",
+  "ai_person": true,
+  "ai": "missing"
+ },
+ {
+  "key": "Image36_jpg.rf.1c2e0fcc187a895b54db2c8cd5e28559.jpg|5|hardhat",
+  "image": "Image36_jpg.rf.1c2e0fcc187a895b54db2c8cd5e28559.jpg",
+  "box": [
+   313.6,
+   1.6,
+   416.0,
+   166.4
+  ],
+  "item": "hardhat",
+  "yolo": "unknown",
+  "truth": "worn",
+  "ai_person": true,
+  "ai": "missing"
+ },
+ {
+  "key": "Image36_jpg.rf.1c2e0fcc187a895b54db2c8cd5e28559.jpg|5|vest",
+  "image": "Image36_jpg.rf.1c2e0fcc187a895b54db2c8cd5e28559.jpg",
+  "box": [
+   313.6,
+   1.6,
+   416.0,
+   166.4
+  ],
+  "item": "vest",
+  "yolo": "unknown",
+  "truth": "unknown",
+  "ai_person": true,
+  "ai": "not_visible"
+ },
+ {
+  "key": "IMG_0871_MOV-12_jpg.rf.87a12b44deb6ece372aabea0bbeeb4b4.jpg|0|hardhat",
+  "image": "IMG_0871_MOV-12_jpg.rf.87a12b44deb6ece372aabea0bbeeb4b4.jpg",
+  "box": [
+   0.0,
+   305.7,
+   1076.9,
+   1919.3
+  ],
+  "item": "hardhat",
+  "yolo": "missing",
+  "truth": "missing",
+  "ai_person": true,
+  "ai": "missing"
+ },
+ {
+  "key": "IMG_0871_MOV-12_jpg.rf.87a12b44deb6ece372aabea0bbeeb4b4.jpg|0|vest",
+  "image": "IMG_0871_MOV-12_jpg.rf.87a12b44deb6ece372aabea0bbeeb4b4.jpg",
+  "box": [
+   0.0,
+   305.7,
+   1076.9,
+   1919.3
+  ],
+  "item": "vest",
+  "yolo": "missing",
+  "truth": "missing",
+  "ai_person": true,
+  "ai": "missing"
+ },
+ {
+  "key": "IMG_0871_mp4-11_jpg.rf.850f18fbb71d303446ca30f6dbe36702.jpg|0|hardhat",
+  "image": "IMG_0871_mp4-11_jpg.rf.850f18fbb71d303446ca30f6dbe36702.jpg",
+  "box": [
+   2.1,
+   376.7,
+   1080.0,
+   1920.0
+  ],
+  "item": "hardhat",
+  "yolo": "missing",
+  "truth": "missing",
+  "ai_person": true,
+  "ai": "missing"
+ },
+ {
+  "key": "IMG_0871_mp4-11_jpg.rf.850f18fbb71d303446ca30f6dbe36702.jpg|0|vest",
+  "image": "IMG_0871_mp4-11_jpg.rf.850f18fbb71d303446ca30f6dbe36702.jpg",
+  "box": [
+   2.1,
+   376.7,
+   1080.0,
+   1920.0
+  ],
+  "item": "vest",
+  "yolo": "missing",
+  "truth": "missing",
+  "ai_person": true,
+  "ai": "missing"
+ },
+ {
+  "key": "IMG_0871_mp4-23_jpg.rf.0bebe9829ac70575a7003af958fbb714.jpg|0|hardhat",
+  "image": "IMG_0871_mp4-23_jpg.rf.0bebe9829ac70575a7003af958fbb714.jpg",
+  "box": [
+   2.9,
+   398.6,
+   1080.0,
+   1918.7
+  ],
+  "item": "hardhat",
+  "yolo": "missing",
+  "truth": "missing",
+  "ai_person": true,
+  "ai": "missing"
+ },
+ {
+  "key": "IMG_0871_mp4-23_jpg.rf.0bebe9829ac70575a7003af958fbb714.jpg|0|vest",
+  "image": "IMG_0871_mp4-23_jpg.rf.0bebe9829ac70575a7003af958fbb714.jpg",
+  "box": [
+   2.9,
+   398.6,
+   1080.0,
+   1918.7
+  ],
+  "item": "vest",
+  "yolo": "missing",
+  "truth": "missing",
+  "ai_person": true,
+  "ai": "missing"
+ },
+ {
+  "key": "IMG_3100_mp4-12_jpg.rf.5860d52407636b26b7ae5a70cce282dd.jpg|0|hardhat",
+  "image": "IMG_3100_mp4-12_jpg.rf.5860d52407636b26b7ae5a70cce282dd.jpg",
+  "box": [
+   0.0,
+   332.9,
+   1077.3,
+   1918.5
+  ],
+  "item": "hardhat",
+  "yolo": "missing",
+  "truth": "missing",
+  "ai_person": true,
+  "ai": "missing"
+ },
+ {
+  "key": "IMG_3100_mp4-12_jpg.rf.5860d52407636b26b7ae5a70cce282dd.jpg|0|vest",
+  "image": "IMG_3100_mp4-12_jpg.rf.5860d52407636b26b7ae5a70cce282dd.jpg",
+  "box": [
+   0.0,
+   332.9,
+   1077.3,
+   1918.5
+  ],
+  "item": "vest",
+  "yolo": "missing",
+  "truth": "missing",
+  "ai_person": true,
+  "ai": "missing"
+ },
+ {
+  "key": "IMG_3100_mp4-9_jpg.rf.9d482049e29309fc8bcf1b12cd069e0c.jpg|0|hardhat",
+  "image": "IMG_3100_mp4-9_jpg.rf.9d482049e29309fc8bcf1b12cd069e0c.jpg",
+  "box": [
+   0.0,
+   332.8,
+   1080.0,
+   1919.5
+  ],
+  "item": "hardhat",
+  "yolo": "missing",
+  "truth": "missing",
+  "ai_person": true,
+  "ai": "missing"
+ },
+ {
+  "key": "IMG_3100_mp4-9_jpg.rf.9d482049e29309fc8bcf1b12cd069e0c.jpg|0|vest",
+  "image": "IMG_3100_mp4-9_jpg.rf.9d482049e29309fc8bcf1b12cd069e0c.jpg",
+  "box": [
+   0.0,
+   332.8,
+   1080.0,
+   1919.5
+  ],
+  "item": "vest",
+  "yolo": "missing",
+  "truth": "missing",
+  "ai_person": true,
+  "ai": "missing"
+ },
+ {
+  "key": "IMG_3103_mp4-9_jpg.rf.17ea7a86e656d3376066554714a983a3.jpg|0|hardhat",
+  "image": "IMG_3103_mp4-9_jpg.rf.17ea7a86e656d3376066554714a983a3.jpg",
+  "box": [
+   0.0,
+   473.6,
+   1080.0,
+   1920.0
+  ],
+  "item": "hardhat",
+  "yolo": "missing",
+  "truth": "missing",
+  "ai_person": true,
+  "ai": "missing"
+ },
+ {
+  "key": "IMG_3103_mp4-9_jpg.rf.17ea7a86e656d3376066554714a983a3.jpg|0|vest",
+  "image": "IMG_3103_mp4-9_jpg.rf.17ea7a86e656d3376066554714a983a3.jpg",
+  "box": [
+   0.0,
+   473.6,
+   1080.0,
+   1920.0
+  ],
+  "item": "vest",
+  "yolo": "missing",
+  "truth": "missing",
+  "ai_person": true,
+  "ai": "missing"
+ },
+ {
+  "key": "IMG_5846_jpg.rf.15362f67eed210feb10177c113e1785f.jpg|1|vest",
+  "image": "IMG_5846_jpg.rf.15362f67eed210feb10177c113e1785f.jpg",
+  "box": [
+   200.4,
+   280.7,
+   266.3,
+   587.0
+  ],
+  "item": "vest",
+  "yolo": "unknown",
+  "truth": "worn",
+  "ai_person": true,
+  "ai": "worn"
+ },
+ {
+  "key": "IMG_5846_jpg.rf.15362f67eed210feb10177c113e1785f.jpg|2|hardhat",
+  "image": "IMG_5846_jpg.rf.15362f67eed210feb10177c113e1785f.jpg",
+  "box": [
+   220.8,
+   301.9,
+   274.3,
+   606.0
+  ],
+  "item": "hardhat",
+  "yolo": "unknown",
+  "truth": "no_person_label",
+  "ai_person": true,
+  "ai": "not_visible"
+ },
+ {
+  "key": "IMG_5846_jpg.rf.15362f67eed210feb10177c113e1785f.jpg|2|vest",
+  "image": "IMG_5846_jpg.rf.15362f67eed210feb10177c113e1785f.jpg",
+  "box": [
+   220.8,
+   301.9,
+   274.3,
+   606.0
+  ],
+  "item": "vest",
+  "yolo": "unknown",
+  "truth": "no_person_label",
+  "ai_person": true,
+  "ai": "worn"
+ },
+ {
+  "key": "IMG_5846_jpg.rf.15362f67eed210feb10177c113e1785f.jpg|5|hardhat",
+  "image": "IMG_5846_jpg.rf.15362f67eed210feb10177c113e1785f.jpg",
+  "box": [
+   321.5,
+   301.7,
+   422.3,
+   605.6
+  ],
+  "item": "hardhat",
+  "yolo": "unknown",
+  "truth": "worn",
+  "ai_person": true,
+  "ai": "worn"
+ },
+ {
+  "key": "IMG_5846_jpg.rf.15362f67eed210feb10177c113e1785f.jpg|5|vest",
+  "image": "IMG_5846_jpg.rf.15362f67eed210feb10177c113e1785f.jpg",
+  "box": [
+   321.5,
+   301.7,
+   422.3,
+   605.6
+  ],
+  "item": "vest",
+  "yolo": "unknown",
+  "truth": "unknown",
+  "ai_person": true,
+  "ai": "worn"
+ },
+ {
+  "key": "IMG_5846_jpg.rf.15362f67eed210feb10177c113e1785f.jpg|6|vest",
+  "image": "IMG_5846_jpg.rf.15362f67eed210feb10177c113e1785f.jpg",
+  "box": [
+   349.8,
+   296.5,
+   435.5,
+   600.2
+  ],
+  "item": "vest",
+  "yolo": "unknown",
+  "truth": "no_person_label",
+  "ai_person": true,
+  "ai": "worn"
+ },
+ {
+  "key": "IMG_5846_jpg.rf.15362f67eed210feb10177c113e1785f.jpg|8|vest",
+  "image": "IMG_5846_jpg.rf.15362f67eed210feb10177c113e1785f.jpg",
+  "box": [
+   396.3,
+   300.2,
+   477.2,
+   588.2
+  ],
+  "item": "vest",
+  "yolo": "unknown",
+  "truth": "no_person_label",
+  "ai_person": true,
+  "ai": "worn"
+ },
+ {
+  "key": "IMG_5846_jpg.rf.15362f67eed210feb10177c113e1785f.jpg|9|hardhat",
+  "image": "IMG_5846_jpg.rf.15362f67eed210feb10177c113e1785f.jpg",
+  "box": [
+   444.7,
+   297.5,
+   544.0,
+   598.6
+  ],
+  "item": "hardhat",
+  "yolo": "unknown",
+  "truth": "worn",
+  "ai_person": true,
+  "ai": "worn"
+ },
+ {
+  "key": "IMG_5846_jpg.rf.15362f67eed210feb10177c113e1785f.jpg|11|hardhat",
+  "image": "IMG_5846_jpg.rf.15362f67eed210feb10177c113e1785f.jpg",
+  "box": [
+   530.5,
+   290.1,
+   645.5,
+   609.0
+  ],
+  "item": "hardhat",
+  "yolo": "unknown",
+  "truth": "unknown",
+  "ai_person": true,
+  "ai": "worn"
+ },
+ {
+  "key": "IMG_5846_jpg.rf.15362f67eed210feb10177c113e1785f.jpg|11|vest",
+  "image": "IMG_5846_jpg.rf.15362f67eed210feb10177c113e1785f.jpg",
+  "box": [
+   530.5,
+   290.1,
+   645.5,
+   609.0
+  ],
+  "item": "vest",
+  "yolo": "unknown",
+  "truth": "worn",
+  "ai_person": true,
+  "ai": "worn"
+ },
+ {
+  "key": "IMG_5846_jpg.rf.15362f67eed210feb10177c113e1785f.jpg|14|hardhat",
+  "image": "IMG_5846_jpg.rf.15362f67eed210feb10177c113e1785f.jpg",
+  "box": [
+   658.5,
+   301.0,
+   762.9,
+   618.3
+  ],
+  "item": "hardhat",
+  "yolo": "unknown",
+  "truth": "unknown",
+  "ai_person": true,
+  "ai": "worn"
+ },
+ {
+  "key": "IMG_5846_jpg.rf.15362f67eed210feb10177c113e1785f.jpg|15|hardhat",
+  "image": "IMG_5846_jpg.rf.15362f67eed210feb10177c113e1785f.jpg",
+  "box": [
+   724.5,
+   289.3,
+   792.0,
+   575.1
+  ],
+  "item": "hardhat",
+  "yolo": "unknown",
+  "truth": "worn",
+  "ai_person": true,
+  "ai": "worn"
+ },
+ {
+  "key": "IMG_5846_jpg.rf.15362f67eed210feb10177c113e1785f.jpg|15|vest",
+  "image": "IMG_5846_jpg.rf.15362f67eed210feb10177c113e1785f.jpg",
+  "box": [
+   724.5,
+   289.3,
+   792.0,
+   575.1
+  ],
+  "item": "vest",
+  "yolo": "unknown",
+  "truth": "worn",
+  "ai_person": true,
+  "ai": "worn"
+ },
+ {
+  "key": "IMG_5846_jpg.rf.15362f67eed210feb10177c113e1785f.jpg|17|hardhat",
+  "image": "IMG_5846_jpg.rf.15362f67eed210feb10177c113e1785f.jpg",
+  "box": [
+   746.6,
+   290.4,
+   798.9,
+   566.9
+  ],
+  "item": "hardhat",
+  "yolo": "unknown",
+  "truth": "no_person_label",
+  "ai_person": true,
+  "ai": "worn"
+ },
+ {
+  "key": "IMG_5846_jpg.rf.15362f67eed210feb10177c113e1785f.jpg|18|hardhat",
+  "image": "IMG_5846_jpg.rf.15362f67eed210feb10177c113e1785f.jpg",
+  "box": [
+   765.6,
+   303.3,
+   864.7,
+   615.8
+  ],
+  "item": "hardhat",
+  "yolo": "unknown",
+  "truth": "unknown",
+  "ai_person": true,
+  "ai": "worn"
+ },
+ {
+  "key": "IMG_5846_jpg.rf.15362f67eed210feb10177c113e1785f.jpg|18|vest",
+  "image": "IMG_5846_jpg.rf.15362f67eed210feb10177c113e1785f.jpg",
+  "box": [
+   765.6,
+   303.3,
+   864.7,
+   615.8
+  ],
+  "item": "vest",
+  "yolo": "unknown",
+  "truth": "unknown",
+  "ai_person": true,
+  "ai": "worn"
+ },
+ {
+  "key": "IMG_5846_jpg.rf.15362f67eed210feb10177c113e1785f.jpg|20|hardhat",
+  "image": "IMG_5846_jpg.rf.15362f67eed210feb10177c113e1785f.jpg",
+  "box": [
+   842.3,
+   294.8,
+   946.8,
+   615.9
+  ],
+  "item": "hardhat",
+  "yolo": "unknown",
+  "truth": "worn",
+  "ai_person": true,
+  "ai": "worn"
+ },
+ {
+  "key": "IMG_5846_jpg.rf.15362f67eed210feb10177c113e1785f.jpg|20|vest",
+  "image": "IMG_5846_jpg.rf.15362f67eed210feb10177c113e1785f.jpg",
+  "box": [
+   842.3,
+   294.8,
+   946.8,
+   615.9
+  ],
+  "item": "vest",
+  "yolo": "unknown",
+  "truth": "worn",
+  "ai_person": true,
+  "ai": "worn"
+ },
+ {
+  "key": "IMG_5846_jpg.rf.15362f67eed210feb10177c113e1785f.jpg|22|hardhat",
+  "image": "IMG_5846_jpg.rf.15362f67eed210feb10177c113e1785f.jpg",
+  "box": [
+   923.6,
+   297.3,
+   1034.9,
+   642.8
+  ],
+  "item": "hardhat",
+  "yolo": "unknown",
+  "truth": "worn",
+  "ai_person": true,
+  "ai": "worn"
+ },
+ {
+  "key": "IMG_5846_jpg.rf.15362f67eed210feb10177c113e1785f.jpg|22|vest",
+  "image": "IMG_5846_jpg.rf.15362f67eed210feb10177c113e1785f.jpg",
+  "box": [
+   923.6,
+   297.3,
+   1034.9,
+   642.8
+  ],
+  "item": "vest",
+  "yolo": "unknown",
+  "truth": "worn",
+  "ai_person": true,
+  "ai": "worn"
+ },
+ {
+  "key": "IMG_5846_jpg.rf.15362f67eed210feb10177c113e1785f.jpg|23|hardhat",
+  "image": "IMG_5846_jpg.rf.15362f67eed210feb10177c113e1785f.jpg",
+  "box": [
+   955.7,
+   260.9,
+   1048.4,
+   635.2
+  ],
+  "item": "hardhat",
+  "yolo": "unknown",
+  "truth": "worn",
+  "ai_person": true,
+  "ai": "worn"
+ },
+ {
+  "key": "IMG_5846_jpg.rf.15362f67eed210feb10177c113e1785f.jpg|23|vest",
+  "image": "IMG_5846_jpg.rf.15362f67eed210feb10177c113e1785f.jpg",
+  "box": [
+   955.7,
+   260.9,
+   1048.4,
+   635.2
+  ],
+  "item": "vest",
+  "yolo": "unknown",
+  "truth": "unknown",
+  "ai_person": true,
+  "ai": "worn"
+ },
+ {
+  "key": "Inside-merge_mov-58_jpg.rf.e112e78a097749f3e6af22755d01ff1d.jpg|0|hardhat",
+  "image": "Inside-merge_mov-58_jpg.rf.e112e78a097749f3e6af22755d01ff1d.jpg",
+  "box": [
+   16.6,
+   307.7,
+   720.0,
+   1280.0
+  ],
+  "item": "hardhat",
+  "yolo": "unknown",
+  "truth": "no_person_label",
+  "ai_person": false,
+  "ai": "not_visible"
+ },
+ {
+  "key": "Inside-merge_mov-58_jpg.rf.e112e78a097749f3e6af22755d01ff1d.jpg|0|vest",
+  "image": "Inside-merge_mov-58_jpg.rf.e112e78a097749f3e6af22755d01ff1d.jpg",
+  "box": [
+   16.6,
+   307.7,
+   720.0,
+   1280.0
+  ],
+  "item": "vest",
+  "yolo": "unknown",
+  "truth": "no_person_label",
+  "ai_person": false,
+  "ai": "not_visible"
+ },
+ {
+  "key": "maksssksksss17_png_jpg.rf.12bc62338b592bc4610d6ccaab6848c2.jpg|0|hardhat",
+  "image": "maksssksksss17_png_jpg.rf.12bc62338b592bc4610d6ccaab6848c2.jpg",
+  "box": [
+   0.4,
+   147.2,
+   287.9,
+   400.0
+  ],
+  "item": "hardhat",
+  "yolo": "missing",
+  "truth": "missing",
+  "ai_person": true,
+  "ai": "missing"
+ },
+ {
+  "key": "maksssksksss17_png_jpg.rf.12bc62338b592bc4610d6ccaab6848c2.jpg|0|vest",
+  "image": "maksssksksss17_png_jpg.rf.12bc62338b592bc4610d6ccaab6848c2.jpg",
+  "box": [
+   0.4,
+   147.2,
+   287.9,
+   400.0
+  ],
+  "item": "vest",
+  "yolo": "missing",
+  "truth": "missing",
+  "ai_person": true,
+  "ai": "not_visible"
+ },
+ {
+  "key": "Movie-on-10-31-22-at-10_08-AM_mov-20_jpg.rf.cca4929360c5f0f36fa49c6f77b93e79.jpg|0|hardhat",
+  "image": "Movie-on-10-31-22-at-10_08-AM_mov-20_jpg.rf.cca4929360c5f0f36fa49c6f77b93e79.jpg",
+  "box": [
+   309.5,
+   82.9,
+   1213.6,
+   1079.5
+  ],
+  "item": "hardhat",
+  "yolo": "missing",
+  "truth": "missing",
+  "ai_person": true,
+  "ai": "missing"
+ },
+ {
+  "key": "Movie-on-10-31-22-at-10_08-AM_mov-20_jpg.rf.cca4929360c5f0f36fa49c6f77b93e79.jpg|0|vest",
+  "image": "Movie-on-10-31-22-at-10_08-AM_mov-20_jpg.rf.cca4929360c5f0f36fa49c6f77b93e79.jpg",
+  "box": [
+   309.5,
+   82.9,
+   1213.6,
+   1079.5
+  ],
+  "item": "vest",
+  "yolo": "missing",
+  "truth": "missing",
+  "ai_person": true,
+  "ai": "missing"
+ },
+ {
+  "key": "Movie-on-10-31-22-at-10_08-AM_mov-24_jpg.rf.e3a203b2ec7aea2377570bcd2f4fcbe8.jpg|0|hardhat",
+  "image": "Movie-on-10-31-22-at-10_08-AM_mov-24_jpg.rf.e3a203b2ec7aea2377570bcd2f4fcbe8.jpg",
+  "box": [
+   300.7,
+   47.3,
+   1194.5,
+   1079.3
+  ],
+  "item": "hardhat",
+  "yolo": "missing",
+  "truth": "missing",
+  "ai_person": true,
+  "ai": "missing"
+ },
+ {
+  "key": "Movie-on-10-31-22-at-10_08-AM_mov-24_jpg.rf.e3a203b2ec7aea2377570bcd2f4fcbe8.jpg|0|vest",
+  "image": "Movie-on-10-31-22-at-10_08-AM_mov-24_jpg.rf.e3a203b2ec7aea2377570bcd2f4fcbe8.jpg",
+  "box": [
+   300.7,
+   47.3,
+   1194.5,
+   1079.3
+  ],
+  "item": "vest",
+  "yolo": "missing",
+  "truth": "missing",
+  "ai_person": true,
+  "ai": "missing"
+ },
+ {
+  "key": "NX_img_177_jpg.rf.9b96a7d52ad366ca6170b91d517a652a.jpg|0|hardhat",
+  "image": "NX_img_177_jpg.rf.9b96a7d52ad366ca6170b91d517a652a.jpg",
+  "box": [
+   104.2,
+   268.0,
+   371.1,
+   675.8
+  ],
+  "item": "hardhat",
+  "yolo": "unknown",
+  "truth": "unknown",
+  "ai_person": true,
+  "ai": "missing"
+ },
+ {
+  "key": "NX_img_177_jpg.rf.9b96a7d52ad366ca6170b91d517a652a.jpg|0|vest",
+  "image": "NX_img_177_jpg.rf.9b96a7d52ad366ca6170b91d517a652a.jpg",
+  "box": [
+   104.2,
+   268.0,
+   371.1,
+   675.8
+  ],
+  "item": "vest",
+  "yolo": "missing",
+  "truth": "missing",
+  "ai_person": true,
+  "ai": "missing"
+ },
+ {
+  "key": "NX_img_177_jpg.rf.9b96a7d52ad366ca6170b91d517a652a.jpg|1|hardhat",
+  "image": "NX_img_177_jpg.rf.9b96a7d52ad366ca6170b91d517a652a.jpg",
+  "box": [
+   187.6,
+   0.0,
+   430.1,
+   318.4
+  ],
+  "item": "hardhat",
+  "yolo": "missing",
+  "truth": "missing",
+  "ai_person": true,
+  "ai": "worn"
+ },
+ {
+  "key": "NX_img_177_jpg.rf.9b96a7d52ad366ca6170b91d517a652a.jpg|1|vest",
+  "image": "NX_img_177_jpg.rf.9b96a7d52ad366ca6170b91d517a652a.jpg",
+  "box": [
+   187.6,
+   0.0,
+   430.1,
+   318.4
+  ],
+  "item": "vest",
+  "yolo": "missing",
+  "truth": "missing",
+  "ai_person": true,
+  "ai": "missing"
+ },
+ {
+  "key": "NX_img_177_jpg.rf.9b96a7d52ad366ca6170b91d517a652a.jpg|2|hardhat",
+  "image": "NX_img_177_jpg.rf.9b96a7d52ad366ca6170b91d517a652a.jpg",
+  "box": [
+   885.7,
+   98.9,
+   1020.1,
+   539.1
+  ],
+  "item": "hardhat",
+  "yolo": "missing",
+  "truth": "worn",
+  "ai_person": true,
+  "ai": "missing"
+ },
+ {
+  "key": "NX_img_177_jpg.rf.9b96a7d52ad366ca6170b91d517a652a.jpg|2|vest",
+  "image": "NX_img_177_jpg.rf.9b96a7d52ad366ca6170b91d517a652a.jpg",
+  "box": [
+   885.7,
+   98.9,
+   1020.1,
+   539.1
+  ],
+  "item": "vest",
+  "yolo": "missing",
+  "truth": "missing",
+  "ai_person": true,
+  "ai": "missing"
+ },
+ {
+  "key": "ppe_0018_jpg.rf.511c3c02659e5b31c92097714be13c2a.jpg|1|vest",
+  "image": "ppe_0018_jpg.rf.511c3c02659e5b31c92097714be13c2a.jpg",
+  "box": [
+   391.7,
+   76.5,
+   571.9,
+   600.0
+  ],
+  "item": "vest",
+  "yolo": "missing",
+  "truth": "missing",
+  "ai_person": true,
+  "ai": "missing"
+ },
+ {
+  "key": "ppe_1073_jpg.rf.e74c8868ef475aa1fad1656d92f39bc2.jpg|0|hardhat",
+  "image": "ppe_1073_jpg.rf.e74c8868ef475aa1fad1656d92f39bc2.jpg",
+  "box": [
+   471.9,
+   985.2,
+   791.4,
+   2073.6
+  ],
+  "item": "hardhat",
+  "yolo": "unknown",
+  "truth": "worn",
+  "ai_person": true,
+  "ai": "worn"
+ },
+ {
+  "key": "ppe_1073_jpg.rf.e74c8868ef475aa1fad1656d92f39bc2.jpg|1|hardhat",
+  "image": "ppe_1073_jpg.rf.e74c8868ef475aa1fad1656d92f39bc2.jpg",
+  "box": [
+   526.5,
+   989.3,
+   1091.8,
+   2276.9
+  ],
+  "item": "hardhat",
+  "yolo": "unknown",
+  "truth": "no_person_label",
+  "ai_person": true,
+  "ai": "worn"
+ },
+ {
+  "key": "ppe_1073_jpg.rf.e74c8868ef475aa1fad1656d92f39bc2.jpg|1|vest",
+  "image": "ppe_1073_jpg.rf.e74c8868ef475aa1fad1656d92f39bc2.jpg",
+  "box": [
+   526.5,
+   989.3,
+   1091.8,
+   2276.9
+  ],
+  "item": "vest",
+  "yolo": "unknown",
+  "truth": "no_person_label",
+  "ai_person": true,
+  "ai": "worn"
+ },
+ {
+  "key": "ppe_1073_jpg.rf.e74c8868ef475aa1fad1656d92f39bc2.jpg|2|hardhat",
+  "image": "ppe_1073_jpg.rf.e74c8868ef475aa1fad1656d92f39bc2.jpg",
+  "box": [
+   679.2,
+   977.8,
+   1097.5,
+   2339.1
+  ],
+  "item": "hardhat",
+  "yolo": "unknown",
+  "truth": "unknown",
+  "ai_person": true,
+  "ai": "worn"
+ },
+ {
+  "key": "ppe_1073_jpg.rf.e74c8868ef475aa1fad1656d92f39bc2.jpg|2|vest",
+  "image": "ppe_1073_jpg.rf.e74c8868ef475aa1fad1656d92f39bc2.jpg",
+  "box": [
+   679.2,
+   977.8,
+   1097.5,
+   2339.1
+  ],
+  "item": "vest",
+  "yolo": "unknown",
+  "truth": "worn",
+  "ai_person": true,
+  "ai": "worn"
+ },
+ {
+  "key": "ppe_1073_jpg.rf.e74c8868ef475aa1fad1656d92f39bc2.jpg|3|hardhat",
+  "image": "ppe_1073_jpg.rf.e74c8868ef475aa1fad1656d92f39bc2.jpg",
+  "box": [
+   692.7,
+   974.2,
+   945.5,
+   2276.5
+  ],
+  "item": "hardhat",
+  "yolo": "unknown",
+  "truth": "no_person_label",
+  "ai_person": true,
+  "ai": "worn"
+ },
+ {
+  "key": "ppe_1073_jpg.rf.e74c8868ef475aa1fad1656d92f39bc2.jpg|3|vest",
+  "image": "ppe_1073_jpg.rf.e74c8868ef475aa1fad1656d92f39bc2.jpg",
+  "box": [
+   692.7,
+   974.2,
+   945.5,
+   2276.5
+  ],
+  "item": "vest",
+  "yolo": "unknown",
+  "truth": "no_person_label",
+  "ai_person": true,
+  "ai": "worn"
+ },
+ {
+  "key": "ppe_1073_jpg.rf.e74c8868ef475aa1fad1656d92f39bc2.jpg|7|hardhat",
+  "image": "ppe_1073_jpg.rf.e74c8868ef475aa1fad1656d92f39bc2.jpg",
+  "box": [
+   2147.9,
+   1018.7,
+   2391.8,
+   1728.8
+  ],
+  "item": "hardhat",
+  "yolo": "unknown",
+  "truth": "no_person_label",
+  "ai_person": true,
+  "ai": "worn"
+ },
+ {
+  "key": "ppe_1073_jpg.rf.e74c8868ef475aa1fad1656d92f39bc2.jpg|10|vest",
+  "image": "ppe_1073_jpg.rf.e74c8868ef475aa1fad1656d92f39bc2.jpg",
+  "box": [
+   3156.9,
+   1055.9,
+   3332.8,
+   1972.5
+  ],
+  "item": "vest",
+  "yolo": "unknown",
+  "truth": "no_person_label",
+  "ai_person": true,
+  "ai": "missing"
+ },
+ {
+  "key": "ppe_1073_jpg.rf.e74c8868ef475aa1fad1656d92f39bc2.jpg|11|hardhat",
+  "image": "ppe_1073_jpg.rf.e74c8868ef475aa1fad1656d92f39bc2.jpg",
+  "box": [
+   3213.8,
+   1109.4,
+   3514.4,
+   1979.4
+  ],
+  "item": "hardhat",
+  "yolo": "unknown",
+  "truth": "worn",
+  "ai_person": true,
+  "ai": "worn"
+ },
+ {
+  "key": "RPReplay_Final1667001201_MP4-100_jpg.rf.5730ab63604d0efd67b123f33f2e9e65.jpg|0|hardhat",
+  "image": "RPReplay_Final1667001201_MP4-100_jpg.rf.5730ab63604d0efd67b123f33f2e9e65.jpg",
+  "box": [
+   0.0,
+   1.4,
+   881.6,
+   859.6
+  ],
+  "item": "hardhat",
+  "yolo": "missing",
+  "truth": "missing",
+  "ai_person": true,
+  "ai": "missing"
+ },
+ {
+  "key": "RPReplay_Final1667001201_MP4-100_jpg.rf.5730ab63604d0efd67b123f33f2e9e65.jpg|0|vest",
+  "image": "RPReplay_Final1667001201_MP4-100_jpg.rf.5730ab63604d0efd67b123f33f2e9e65.jpg",
+  "box": [
+   0.0,
+   1.4,
+   881.6,
+   859.6
+  ],
+  "item": "vest",
+  "yolo": "missing",
+  "truth": "missing",
+  "ai_person": true,
+  "ai": "missing"
+ },
+ {
+  "key": "thumbnail-ba5c72edb320b49a69e86b05775c49b2-scaled-1_jpeg_jpg.rf.b16686a0d53c9d716bca33b9a1421a6c.jpg|0|hardhat",
+  "image": "thumbnail-ba5c72edb320b49a69e86b05775c49b2-scaled-1_jpeg_jpg.rf.b16686a0d53c9d716bca33b9a1421a6c.jpg",
+  "box": [
+   0.4,
+   95.4,
+   116.2,
+   471.4
+  ],
+  "item": "hardhat",
+  "yolo": "missing",
+  "truth": "missing",
+  "ai_person": true,
+  "ai": "missing"
+ },
+ {
+  "key": "thumbnail-ba5c72edb320b49a69e86b05775c49b2-scaled-1_jpeg_jpg.rf.b16686a0d53c9d716bca33b9a1421a6c.jpg|0|vest",
+  "image": "thumbnail-ba5c72edb320b49a69e86b05775c49b2-scaled-1_jpeg_jpg.rf.b16686a0d53c9d716bca33b9a1421a6c.jpg",
+  "box": [
+   0.4,
+   95.4,
+   116.2,
+   471.4
+  ],
+  "item": "vest",
+  "yolo": "missing",
+  "truth": "missing",
+  "ai_person": true,
+  "ai": "missing"
+ },
+ {
+  "key": "thumbnail-ba5c72edb320b49a69e86b05775c49b2-scaled-1_jpeg_jpg.rf.b16686a0d53c9d716bca33b9a1421a6c.jpg|1|hardhat",
+  "image": "thumbnail-ba5c72edb320b49a69e86b05775c49b2-scaled-1_jpeg_jpg.rf.b16686a0d53c9d716bca33b9a1421a6c.jpg",
+  "box": [
+   89.8,
+   87.5,
+   222.7,
+   504.9
+  ],
+  "item": "hardhat",
+  "yolo": "missing",
+  "truth": "missing",
+  "ai_person": true,
+  "ai": "missing"
+ },
+ {
+  "key": "thumbnail-ba5c72edb320b49a69e86b05775c49b2-scaled-1_jpeg_jpg.rf.b16686a0d53c9d716bca33b9a1421a6c.jpg|1|vest",
+  "image": "thumbnail-ba5c72edb320b49a69e86b05775c49b2-scaled-1_jpeg_jpg.rf.b16686a0d53c9d716bca33b9a1421a6c.jpg",
+  "box": [
+   89.8,
+   87.5,
+   222.7,
+   504.9
+  ],
+  "item": "vest",
+  "yolo": "missing",
+  "truth": "missing",
+  "ai_person": true,
+  "ai": "missing"
+ },
+ {
+  "key": "thumbnail-ba5c72edb320b49a69e86b05775c49b2-scaled-1_jpeg_jpg.rf.b16686a0d53c9d716bca33b9a1421a6c.jpg|2|hardhat",
+  "image": "thumbnail-ba5c72edb320b49a69e86b05775c49b2-scaled-1_jpeg_jpg.rf.b16686a0d53c9d716bca33b9a1421a6c.jpg",
+  "box": [
+   222.1,
+   97.6,
+   329.8,
+   549.7
+  ],
+  "item": "hardhat",
+  "yolo": "unknown",
+  "truth": "unknown",
+  "ai_person": true,
+  "ai": "missing"
+ },
+ {
+  "key": "thumbnail-ba5c72edb320b49a69e86b05775c49b2-scaled-1_jpeg_jpg.rf.b16686a0d53c9d716bca33b9a1421a6c.jpg|2|vest",
+  "image": "thumbnail-ba5c72edb320b49a69e86b05775c49b2-scaled-1_jpeg_jpg.rf.b16686a0d53c9d716bca33b9a1421a6c.jpg",
+  "box": [
+   222.1,
+   97.6,
+   329.8,
+   549.7
+  ],
+  "item": "vest",
+  "yolo": "unknown",
+  "truth": "missing",
+  "ai_person": true,
+  "ai": "missing"
+ },
+ {
+  "key": "thumbnail-ba5c72edb320b49a69e86b05775c49b2-scaled-1_jpeg_jpg.rf.b16686a0d53c9d716bca33b9a1421a6c.jpg|3|hardhat",
+  "image": "thumbnail-ba5c72edb320b49a69e86b05775c49b2-scaled-1_jpeg_jpg.rf.b16686a0d53c9d716bca33b9a1421a6c.jpg",
+  "box": [
+   222.7,
+   101.6,
+   326.0,
+   413.0
+  ],
+  "item": "hardhat",
+  "yolo": "missing",
+  "truth": "no_person_label",
+  "ai_person": true,
+  "ai": "missing"
+ },
+ {
+  "key": "thumbnail-ba5c72edb320b49a69e86b05775c49b2-scaled-1_jpeg_jpg.rf.b16686a0d53c9d716bca33b9a1421a6c.jpg|3|vest",
+  "image": "thumbnail-ba5c72edb320b49a69e86b05775c49b2-scaled-1_jpeg_jpg.rf.b16686a0d53c9d716bca33b9a1421a6c.jpg",
+  "box": [
+   222.7,
+   101.6,
+   326.0,
+   413.0
+  ],
+  "item": "vest",
+  "yolo": "unknown",
+  "truth": "no_person_label",
+  "ai_person": true,
+  "ai": "missing"
+ },
+ {
+  "key": "thumbnail-ba5c72edb320b49a69e86b05775c49b2-scaled-1_jpeg_jpg.rf.b16686a0d53c9d716bca33b9a1421a6c.jpg|4|hardhat",
+  "image": "thumbnail-ba5c72edb320b49a69e86b05775c49b2-scaled-1_jpeg_jpg.rf.b16686a0d53c9d716bca33b9a1421a6c.jpg",
+  "box": [
+   324.4,
+   40.8,
+   483.4,
+   567.1
+  ],
+  "item": "hardhat",
+  "yolo": "missing",
+  "truth": "unknown",
+  "ai_person": true,
+  "ai": "missing"
+ },
+ {
+  "key": "thumbnail-ba5c72edb320b49a69e86b05775c49b2-scaled-1_jpeg_jpg.rf.b16686a0d53c9d716bca33b9a1421a6c.jpg|4|vest",
+  "image": "thumbnail-ba5c72edb320b49a69e86b05775c49b2-scaled-1_jpeg_jpg.rf.b16686a0d53c9d716bca33b9a1421a6c.jpg",
+  "box": [
+   324.4,
+   40.8,
+   483.4,
+   567.1
+  ],
+  "item": "vest",
+  "yolo": "missing",
+  "truth": "missing",
+  "ai_person": true,
+  "ai": "missing"
+ },
+ {
+  "key": "thumbnail-ba5c72edb320b49a69e86b05775c49b2-scaled-1_jpeg_jpg.rf.b16686a0d53c9d716bca33b9a1421a6c.jpg|5|hardhat",
+  "image": "thumbnail-ba5c72edb320b49a69e86b05775c49b2-scaled-1_jpeg_jpg.rf.b16686a0d53c9d716bca33b9a1421a6c.jpg",
+  "box": [
+   433.9,
+   44.2,
+   652.2,
+   678.2
+  ],
+  "item": "hardhat",
+  "yolo": "missing",
+  "truth": "unknown",
+  "ai_person": true,
+  "ai": "missing"
+ },
+ {
+  "key": "thumbnail-ba5c72edb320b49a69e86b05775c49b2-scaled-1_jpeg_jpg.rf.b16686a0d53c9d716bca33b9a1421a6c.jpg|5|vest",
+  "image": "thumbnail-ba5c72edb320b49a69e86b05775c49b2-scaled-1_jpeg_jpg.rf.b16686a0d53c9d716bca33b9a1421a6c.jpg",
+  "box": [
+   433.9,
+   44.2,
+   652.2,
+   678.2
+  ],
+  "item": "vest",
+  "yolo": "missing",
+  "truth": "missing",
+  "ai_person": true,
+  "ai": "missing"
+ },
+ {
+  "key": "thumbnail-ba5c72edb320b49a69e86b05775c49b2-scaled-1_jpeg_jpg.rf.b16686a0d53c9d716bca33b9a1421a6c.jpg|6|hardhat",
+  "image": "thumbnail-ba5c72edb320b49a69e86b05775c49b2-scaled-1_jpeg_jpg.rf.b16686a0d53c9d716bca33b9a1421a6c.jpg",
+  "box": [
+   648.7,
+   58.3,
+   808.3,
+   683.0
+  ],
+  "item": "hardhat",
+  "yolo": "missing",
+  "truth": "unknown",
+  "ai_person": true,
+  "ai": "missing"
+ },
+ {
+  "key": "thumbnail-ba5c72edb320b49a69e86b05775c49b2-scaled-1_jpeg_jpg.rf.b16686a0d53c9d716bca33b9a1421a6c.jpg|6|vest",
+  "image": "thumbnail-ba5c72edb320b49a69e86b05775c49b2-scaled-1_jpeg_jpg.rf.b16686a0d53c9d716bca33b9a1421a6c.jpg",
+  "box": [
+   648.7,
+   58.3,
+   808.3,
+   683.0
+  ],
+  "item": "vest",
+  "yolo": "missing",
+  "truth": "missing",
+  "ai_person": true,
+  "ai": "missing"
+ },
+ {
+  "key": "thumbnail-ba5c72edb320b49a69e86b05775c49b2-scaled-1_jpeg_jpg.rf.b16686a0d53c9d716bca33b9a1421a6c.jpg|7|hardhat",
+  "image": "thumbnail-ba5c72edb320b49a69e86b05775c49b2-scaled-1_jpeg_jpg.rf.b16686a0d53c9d716bca33b9a1421a6c.jpg",
+  "box": [
+   833.8,
+   0.0,
+   1025.0,
+   679.9
+  ],
+  "item": "hardhat",
+  "yolo": "missing",
+  "truth": "missing",
+  "ai_person": true,
+  "ai": "missing"
+ },
+ {
+  "key": "thumbnail-ba5c72edb320b49a69e86b05775c49b2-scaled-1_jpeg_jpg.rf.b16686a0d53c9d716bca33b9a1421a6c.jpg|7|vest",
+  "image": "thumbnail-ba5c72edb320b49a69e86b05775c49b2-scaled-1_jpeg_jpg.rf.b16686a0d53c9d716bca33b9a1421a6c.jpg",
+  "box": [
+   833.8,
+   0.0,
+   1025.0,
+   679.9
+  ],
+  "item": "vest",
+  "yolo": "missing",
+  "truth": "missing",
+  "ai_person": true,
+  "ai": "missing"
+ },
+ {
+  "key": "youtube-114_jpg.rf.a9d456339b4e635ab421dac53a5b63a5.jpg|0|hardhat",
+  "image": "youtube-114_jpg.rf.a9d456339b4e635ab421dac53a5b63a5.jpg",
+  "box": [
+   254.1,
+   2.6,
+   750.7,
+   617.4
+  ],
+  "item": "hardhat",
+  "yolo": "unknown",
+  "truth": "unknown",
+  "ai_person": true,
+  "ai": "missing"
+ },
+ {
+  "key": "youtube-114_jpg.rf.a9d456339b4e635ab421dac53a5b63a5.jpg|0|vest",
+  "image": "youtube-114_jpg.rf.a9d456339b4e635ab421dac53a5b63a5.jpg",
+  "box": [
+   254.1,
+   2.6,
+   750.7,
+   617.4
+  ],
+  "item": "vest",
+  "yolo": "missing",
+  "truth": "missing",
+  "ai_person": true,
+  "ai": "missing"
+ },
+ {
+  "key": "youtube-126_jpg.rf.07505a2ce27845b52fc02bfad53cca1d.jpg|0|hardhat",
+  "image": "youtube-126_jpg.rf.07505a2ce27845b52fc02bfad53cca1d.jpg",
+  "box": [
+   645.0,
+   217.7,
+   767.5,
+   535.2
+  ],
+  "item": "hardhat",
+  "yolo": "missing",
+  "truth": "missing",
+  "ai_person": true,
+  "ai": "missing"
+ },
+ {
+  "key": "youtube-126_jpg.rf.07505a2ce27845b52fc02bfad53cca1d.jpg|0|vest",
+  "image": "youtube-126_jpg.rf.07505a2ce27845b52fc02bfad53cca1d.jpg",
+  "box": [
+   645.0,
+   217.7,
+   767.5,
+   535.2
+  ],
+  "item": "vest",
+  "yolo": "missing",
+  "truth": "missing",
+  "ai_person": true,
+  "ai": "missing"
+ },
+ {
+  "key": "youtube-186_jpg.rf.0551778c90d5e64b495990bba3d47278.jpg|0|hardhat",
+  "image": "youtube-186_jpg.rf.0551778c90d5e64b495990bba3d47278.jpg",
+  "box": [
+   673.6,
+   113.5,
+   998.8,
+   669.6
+  ],
+  "item": "hardhat",
+  "yolo": "unknown",
+  "truth": "worn",
+  "ai_person": true,
+  "ai": "worn"
+ },
+ {
+  "key": "youtube-192_jpg.rf.d91f430ca4742d754b0d8c284f3757bf.jpg|0|hardhat",
+  "image": "youtube-192_jpg.rf.d91f430ca4742d754b0d8c284f3757bf.jpg",
+  "box": [
+   300.0,
+   84.0,
+   762.1,
+   715.9
+  ],
+  "item": "hardhat",
+  "yolo": "missing",
+  "truth": "missing",
+  "ai_person": true,
+  "ai": "missing"
+ },
+ {
+  "key": "youtube-198_jpg.rf.6951fbcf0e024eae341a9f3ada877529.jpg|0|hardhat",
+  "image": "youtube-198_jpg.rf.6951fbcf0e024eae341a9f3ada877529.jpg",
+  "box": [
+   820.6,
+   386.9,
+   910.6,
+   596.3
+  ],
+  "item": "hardhat",
+  "yolo": "unknown",
+  "truth": "worn",
+  "ai_person": true,
+  "ai": "not_visible"
+ },
+ {
+  "key": "youtube-213_jpg.rf.1c304887b39faf381b831a88e797f0b3.jpg|0|hardhat",
+  "image": "youtube-213_jpg.rf.1c304887b39faf381b831a88e797f0b3.jpg",
+  "box": [
+   955.7,
+   457.3,
+   1075.6,
+   638.4
+  ],
+  "item": "hardhat",
+  "yolo": "missing",
+  "truth": "no_person_label",
+  "ai_person": true,
+  "ai": "worn"
+ },
+ {
+  "key": "youtube-237_jpg.rf.a9e613ca784a07293b345ce2f20e4181.jpg|0|hardhat",
+  "image": "youtube-237_jpg.rf.a9e613ca784a07293b345ce2f20e4181.jpg",
+  "box": [
+   897.5,
+   483.7,
+   962.1,
+   642.2
+  ],
+  "item": "hardhat",
+  "yolo": "unknown",
+  "truth": "unknown",
+  "ai_person": true,
+  "ai": "worn"
+ },
+ {
+  "key": "youtube-237_jpg.rf.a9e613ca784a07293b345ce2f20e4181.jpg|0|vest",
+  "image": "youtube-237_jpg.rf.a9e613ca784a07293b345ce2f20e4181.jpg",
+  "box": [
+   897.5,
+   483.7,
+   962.1,
+   642.2
+  ],
+  "item": "vest",
+  "yolo": "unknown",
+  "truth": "missing",
+  "ai_person": true,
+  "ai": "missing"
+ },
+ {
+  "key": "youtube-237_jpg.rf.a9e613ca784a07293b345ce2f20e4181.jpg|1|hardhat",
+  "image": "youtube-237_jpg.rf.a9e613ca784a07293b345ce2f20e4181.jpg",
+  "box": [
+   899.2,
+   419.6,
+   966.7,
+   644.4
+  ],
+  "item": "hardhat",
+  "yolo": "unknown",
+  "truth": "no_person_label",
+  "ai_person": true,
+  "ai": "worn"
+ },
+ {
+  "key": "youtube-237_jpg.rf.a9e613ca784a07293b345ce2f20e4181.jpg|1|vest",
+  "image": "youtube-237_jpg.rf.a9e613ca784a07293b345ce2f20e4181.jpg",
+  "box": [
+   899.2,
+   419.6,
+   966.7,
+   644.4
+  ],
+  "item": "vest",
+  "yolo": "unknown",
+  "truth": "no_person_label",
+  "ai_person": true,
+  "ai": "missing"
+ },
+ {
+  "key": "youtube-263_jpg.rf.3c391734b4834663c768295fdb1069ba.jpg|0|vest",
+  "image": "youtube-263_jpg.rf.3c391734b4834663c768295fdb1069ba.jpg",
+  "box": [
+   354.3,
+   0.5,
+   775.1,
+   688.1
+  ],
+  "item": "vest",
+  "yolo": "missing",
+  "truth": "missing",
+  "ai_person": true,
+  "ai": "missing"
+ },
+ {
+  "key": "youtube-263_jpg.rf.77b5f67c5a79c4747687953a0c91e2b3.jpg|0|hardhat",
+  "image": "youtube-263_jpg.rf.77b5f67c5a79c4747687953a0c91e2b3.jpg",
+  "box": [
+   1541.9,
+   597.1,
+   1624.7,
+   708.0
+  ],
+  "item": "hardhat",
+  "yolo": "unknown",
+  "truth": "no_person_label",
+  "ai_person": true,
+  "ai": "missing"
+ },
+ {
+  "key": "youtube-263_jpg.rf.77b5f67c5a79c4747687953a0c91e2b3.jpg|0|vest",
+  "image": "youtube-263_jpg.rf.77b5f67c5a79c4747687953a0c91e2b3.jpg",
+  "box": [
+   1541.9,
+   597.1,
+   1624.7,
+   708.0
+  ],
+  "item": "vest",
+  "yolo": "unknown",
+  "truth": "no_person_label",
+  "ai_person": true,
+  "ai": "worn"
+ },
+ {
+  "key": "youtube-263_jpg.rf.77b5f67c5a79c4747687953a0c91e2b3.jpg|1|hardhat",
+  "image": "youtube-263_jpg.rf.77b5f67c5a79c4747687953a0c91e2b3.jpg",
+  "box": [
+   1560.8,
+   598.7,
+   1628.5,
+   702.4
+  ],
+  "item": "hardhat",
+  "yolo": "unknown",
+  "truth": "no_person_label",
+  "ai_person": true,
+  "ai": "missing"
+ },
+ {
+  "key": "youtube-263_jpg.rf.77b5f67c5a79c4747687953a0c91e2b3.jpg|1|vest",
+  "image": "youtube-263_jpg.rf.77b5f67c5a79c4747687953a0c91e2b3.jpg",
+  "box": [
+   1560.8,
+   598.7,
+   1628.5,
+   702.4
+  ],
+  "item": "vest",
+  "yolo": "unknown",
+  "truth": "no_person_label",
+  "ai_person": true,
+  "ai": "worn"
+ },
+ {
+  "key": "youtube-471_jpg.rf.16318560f80348163d10309b3b053a86.jpg|0|hardhat",
+  "image": "youtube-471_jpg.rf.16318560f80348163d10309b3b053a86.jpg",
+  "box": [
+   147.0,
+   0.0,
+   483.5,
+   699.8
+  ],
+  "item": "hardhat",
+  "yolo": "unknown",
+  "truth": "unknown",
+  "ai_person": true,
+  "ai": "not_visible"
+ },
+ {
+  "key": "youtube-472_jpg.rf.c3947e6a8ebc6d34f5ed433f3ee1337b.jpg|0|hardhat",
+  "image": "youtube-472_jpg.rf.c3947e6a8ebc6d34f5ed433f3ee1337b.jpg",
+  "box": [
+   5.3,
+   0.0,
+   301.6,
+   645.4
+  ],
+  "item": "hardhat",
+  "yolo": "unknown",
+  "truth": "unknown",
+  "ai_person": true,
+  "ai": "not_visible"
+ },
+ {
+  "key": "youtube-510_jpg.rf.dd4234f8e57692520a357530b0dd49a1.jpg|0|hardhat",
+  "image": "youtube-510_jpg.rf.dd4234f8e57692520a357530b0dd49a1.jpg",
+  "box": [
+   66.6,
+   417.6,
+   513.8,
+   709.3
+  ],
+  "item": "hardhat",
+  "yolo": "unknown",
+  "truth": "no_person_label",
+  "ai_person": true,
+  "ai": "not_visible"
+ },
+ {
+  "key": "youtube-510_jpg.rf.dd4234f8e57692520a357530b0dd49a1.jpg|0|vest",
+  "image": "youtube-510_jpg.rf.dd4234f8e57692520a357530b0dd49a1.jpg",
+  "box": [
+   66.6,
+   417.6,
+   513.8,
+   709.3
+  ],
+  "item": "vest",
+  "yolo": "unknown",
+  "truth": "no_person_label",
+  "ai_person": true,
+  "ai": "not_visible"
+ },
+ {
+  "key": "youtube-53_jpg.rf.8a037baf2c6c761814e41662dc518028.jpg|0|hardhat",
+  "image": "youtube-53_jpg.rf.8a037baf2c6c761814e41662dc518028.jpg",
+  "box": [
+   664.6,
+   627.2,
+   697.5,
+   712.9
+  ],
+  "item": "hardhat",
+  "yolo": "unknown",
+  "truth": "no_person_label",
+  "ai_person": true,
+  "ai": "worn"
+ },
+ {
+  "key": "youtube-53_jpg.rf.8a037baf2c6c761814e41662dc518028.jpg|0|vest",
+  "image": "youtube-53_jpg.rf.8a037baf2c6c761814e41662dc518028.jpg",
+  "box": [
+   664.6,
+   627.2,
+   697.5,
+   712.9
+  ],
+  "item": "vest",
+  "yolo": "unknown",
+  "truth": "no_person_label",
+  "ai_person": true,
+  "ai": "missing"
+ },
+ {
+  "key": "youtube-53_jpg.rf.8a037baf2c6c761814e41662dc518028.jpg|1|hardhat",
+  "image": "youtube-53_jpg.rf.8a037baf2c6c761814e41662dc518028.jpg",
+  "box": [
+   682.2,
+   627.5,
+   715.9,
+   720.0
+  ],
+  "item": "hardhat",
+  "yolo": "unknown",
+  "truth": "worn",
+  "ai_person": true,
+  "ai": "worn"
+ },
+ {
+  "key": "youtube-53_jpg.rf.8a037baf2c6c761814e41662dc518028.jpg|1|vest",
+  "image": "youtube-53_jpg.rf.8a037baf2c6c761814e41662dc518028.jpg",
+  "box": [
+   682.2,
+   627.5,
+   715.9,
+   720.0
+  ],
+  "item": "vest",
+  "yolo": "unknown",
+  "truth": "missing",
+  "ai_person": true,
+  "ai": "missing"
+ },
+ {
+  "key": "youtube-596_jpg.rf.86d917a4381b12798841f50679880f71.jpg|0|hardhat",
+  "image": "youtube-596_jpg.rf.86d917a4381b12798841f50679880f71.jpg",
+  "box": [
+   0.0,
+   0.0,
+   1280.0,
+   572.3
+  ],
+  "item": "hardhat",
+  "yolo": "unknown",
+  "truth": "unknown",
+  "ai_person": true,
+  "ai": "missing"
+ },
+ {
+  "key": "youtube-596_jpg.rf.86d917a4381b12798841f50679880f71.jpg|0|vest",
+  "image": "youtube-596_jpg.rf.86d917a4381b12798841f50679880f71.jpg",
+  "box": [
+   0.0,
+   0.0,
+   1280.0,
+   572.3
+  ],
+  "item": "vest",
+  "yolo": "unknown",
+  "truth": "worn",
+  "ai_person": true,
+  "ai": "worn"
+ }
+]

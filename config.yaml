@@ -56,3 +56,12 @@ machinery:
 camera:
   max_failed_reads: 30       # consecutive failed reads before reconnecting / stopping
   image_delay_ms: 1500       # how long each still image is shown in folder mode
+
+# AI verification (stage 2): a vision-language model double-checks each
+# incident and explains it. Set up with:  python setup_ai.py
+ai:
+  enabled: true
+  model: gemini-flash-lite-latest
+  verify_min_level: LOW          # check every incident (LOW, MEDIUM, HIGH)
+  block_alerts_on_reject: true   # no phone alert when the AI says "false alarm"
+  max_requests_per_minute: 10    # stay inside the free quota

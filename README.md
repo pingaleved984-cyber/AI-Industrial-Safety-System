@@ -16,6 +16,7 @@ Real-time computer-vision system that watches a work site through a camera or vi
 - **Worker near heavy machinery**: excavators, loaders, dump trucks and other vehicles are detected. A worker closer than half their own height to one is flagged and raises the risk. A person sitting in the cab is recognised as the operator and is not flagged.
 - **Alerts**: a beep on the monitoring PC, plus an optional Telegram message with the incident photo, for HIGH-risk incidents (set in `config.yaml`).
 - **Live dashboard**: the annotated camera feed with current risk, warnings and a per-worker table, updated every second, plus auto-refresh, filters (incident type, risk level, date, data source such as live camera or test images), KPIs, trend charts, the latest incident with its photo, a snapshot gallery and CSV export.
+- **AI verification (two-stage AI)**: every incident is double-checked by a vision-language model (Google Gemini) in the background. The model confirms it or marks it as a false alarm, and writes a one-sentence explanation. False alarms are not sent to the phone, and the verdict is shown on the dashboard. If the AI is unreachable, alerts still go out (fail-open).
 - **Any input**: webcam, video file, single image or a folder of images. It can also record the annotated output to MP4.
 
 ![Worker near heavy machinery](docs/images/machinery_example.jpg)
@@ -33,7 +34,9 @@ flowchart LR
     E --> F[Incident tracker<br/>3-frame confirm + cooldown]
     F --> G[(SQLite<br/>safety_incidents.db)]
     F --> H[Snapshots]
-    F --> K[Alerts<br/>beep / Telegram]
+    F --> V[AI verification<br/>Gemini vision model]
+    V --> K[Alerts<br/>beep / Telegram]
+    V --> G
     G --> I[Streamlit dashboard]
     H --> I
     E --> J[Live annotated video]
@@ -47,6 +50,7 @@ flowchart LR
 | `detection/ppe_detector.py` | Runs the PPE model and matches equipment to workers |
 | `detection/tracker.py` | Keeps a stable ID per worker across frames |
 | `detection/alerts.py` | Sound and Telegram alerts |
+| `detection/ai_verifier.py` | Stage-2 AI check of incidents with Gemini (background thread) |
 | `detection/live_status.py` | Hands the live frame and status from the monitor to the dashboard |
 | `detection/risk_engine.py` | Risk score and level |
 | `detection/database.py` | SQLite storage (adds new columns to older databases automatically) |
@@ -55,8 +59,11 @@ flowchart LR
 | `train_ppe.py`, `evaluate_ppe.py`, `validate_ppe.py` | Model training and evaluation (CPU) |
 | `notebooks/retrain_ppe_colab.ipynb` | Retrain the model on a free Colab GPU |
 | `setup_telegram.py` | One-time Telegram alert setup |
+| `setup_ai.py` | One-time Gemini (AI verification) setup |
+| `eval_ai_verifier.py` | Measures the AI check against the test-set labels, written to `docs/ai_verification_results.md` |
+| `diagnose_ai.py` | Times simple Gemini requests per model, to find a slow or failing model |
 | `compare_models.py` | Accuracy and CPU-speed comparison of all models, written to `docs/model_comparison.md` |
-| `tests/` | 62 automated tests (pytest) |
+| `tests/` | 85 automated tests (pytest) |
 
 ## Model
 
@@ -154,7 +161,7 @@ Run one command at a time. Press **Q** to stop the monitor.
 
 On Windows with Smart App Control, `pip.exe` / `streamlit.exe` may be blocked; the `python -m ...` forms above avoid this.
 
-Edit `config.yaml` to change which PPE is required, the zone check point, the model image size (480 for speed, 640 for accuracy) or the incident thresholds.
+Edit `config.yaml` to change which PPE is required, the zone check point, the model image size (480 for speed, 640 for accuracy), the incident thresholds, or `camera: max_input_width` (large videos such as 4K are shrunk to this width first, default 1280).
 
 ## Telegram alerts (optional)
 
@@ -162,6 +169,41 @@ Edit `config.yaml` to change which PPE is required, the zone check point, the mo
 2. Run `python setup_telegram.py` and paste the token when asked. The script finds your chat ID, saves both to `detection/alerts_secrets.yaml` (git-ignored, never uploaded), turns on `telegram: true` in `config.yaml`, and sends a test message.
 
 From then on, every HIGH-risk incident sends its snapshot to your phone, at most one alert every 30 seconds.
+
+## AI verification (optional)
+
+YOLO runs on every frame and is fast, but it sometimes mistakes a poster for a person or a shadowed helmet for a bare head. A large vision-language model is too slow for every frame, but it is accurate and can explain what it sees. The system therefore works in two stages:
+
+| Stage | Model | When | Job |
+| --- | --- | --- | --- |
+| 1 | YOLO11n (local, ~40 ms) | every frame | find possible violations |
+| 2 | Gemini (cloud, ~1-3 s) | once per incident, in the background | confirm or reject, and explain |
+
+Setup (free key from [Google AI Studio](https://aistudio.google.com) → *Get API key*):
+
+```
+python setup_ai.py          # paste the key; it is saved in the git-ignored secrets file
+```
+
+Every incident then gets an `AI check` result: **Confirmed**, **False alarm**, **Unsure** or **Check failed**. Each result comes with a short explanation, shown in the dashboard, the incident table, the CSV export and the Telegram message. Use `--no-ai` to switch the check off for one run. Calls are limited to 10 per minute so they stay inside the free quota.
+
+To measure the benefit on the test set:
+
+```
+python eval_ai_verifier.py  # writes docs/ai_verification_results.md
+```
+
+Results on the 82 test images (deployed model, 480 px, `gemini-flash-lite-latest`, 109 AI calls):
+
+| | YOLO only | YOLO + AI |
+| --- | --- | --- |
+| Labelled helmet/vest violations found (of 82) | 64 (78.0 %) | **72 (87.8 %)** |
+| False alarms | **2** | 5 |
+| Items YOLO could not judge (`?`) resolved | - | 37 of 42 (88 %), 86.5 % correct |
+
+YOLO was already 97 % precise, so the AI rarely had to reject anything. Its main value is in the workers YOLO cannot judge: it found 9 violations YOLO missed. Model choice was measured with `diagnose_ai.py`: the full `gemini-flash` took about 55 s per check because of its built-in reasoning, while `gemini-flash-lite` took about 1.2 s.
+
+**Privacy:** the AI check sends a cropped image of the worker to Google's servers. On a real site, get the workers' consent and follow local data-protection rules, or switch the check off (`ai: enabled: false`).
 
 ## Dashboard
 

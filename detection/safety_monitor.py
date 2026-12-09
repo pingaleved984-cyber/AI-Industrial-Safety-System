@@ -199,7 +199,8 @@ class IncidentTracker:
 
 
 class SafetyMonitor:
-    def __init__(self, config, detector, save_incident=None, clock=time.monotonic, alert=None):
+    def __init__(self, config, detector, save_incident=None, clock=time.monotonic, alert=None,
+                 verifier=None):
         self.config = config
         self.detector = detector
         self.required = list(config["required_ppe"])
@@ -214,6 +215,7 @@ class SafetyMonitor:
         self.snapshot_dir = project_path(inc["snapshot_dir"])
         self.save_incident = save_incident
         self.alert = alert
+        self.verifier = verifier      # optional AI check (ai_verifier.VerificationQueue)
         self.clock = clock
         self._zone_entered_at = None
 
@@ -376,10 +378,15 @@ class SafetyMonitor:
                 result.incident_ids.append(incident_id)
                 result.incident_id = incident_id
                 result.snapshot_path = snapshot
-                if self.alert is not None:
+                incident = dict(event, id=incident_id, description=description,
+                                snapshot_path=snapshot, source=source_label)
+                incident.pop("box", None)
+                if self.verifier is not None:
+                    # AI checks the worker in the background, then sends the alert
+                    self.verifier.submit(frame, event.get("box"), incident)
+                elif self.alert is not None:
                     try:
-                        self.alert(dict(event, id=incident_id, description=description,
-                                        snapshot_path=snapshot, source=source_label))
+                        self.alert(incident)
                     except Exception as error:
                         print("Alert failed:", error)
 
@@ -406,7 +413,7 @@ class SafetyMonitor:
                 )
                 events.append(dict(incident_type=incident_type_of(to_log), risk_score=score,
                                    risk_level=level, missing=sorted(missing),
-                                   machine=worker.near_machinery,
+                                   machine=worker.near_machinery, box=worker.box,
                                    who=f"Worker ID {worker.track_id}"))
 
         orphan_condition = "PPE_VIOLATION" if result.orphan_missing else None

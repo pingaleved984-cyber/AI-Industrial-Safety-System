@@ -1,0 +1,16 @@
+{
+ "raised_before": 66,
+ "raised_after": 65,
+ "tp_before": 64,
+ "tp_after": 63,
+ "false_alarms_before": 2,
+ "false_alarms_after": 2,
+ "unknown_items": 42,
+ "ai_decided": 37,
+ "ai_correct": 32,
+ "new_violations": 9,
+ "new_false_violations": 3,
+ "ai_worn_correct": 23,
+ "ai_worn_wrong": 2,
+ "gt_missing": 82
+}

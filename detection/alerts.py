@@ -91,6 +91,9 @@ class AlertManager:
             f"{incident.get('description')}\n"
             f"Source: {incident.get('source')}"
         )
+        if incident.get("ai_note") and incident.get("ai_verdict") not in (None, "skipped"):
+            caption += f"\nAI check ({incident['ai_verdict']}): {incident['ai_note']}"
+        caption = caption[:1000]   # Telegram photo captions are limited to 1024 characters
         base = f"https://api.telegram.org/bot{self.token}"
         try:
             snapshot = incident.get("snapshot_path")

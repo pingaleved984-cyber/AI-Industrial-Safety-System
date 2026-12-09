@@ -25,7 +25,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from config_loader import CONFIG_PATH, load_config, project_path, save_zone_polygon  # noqa: E402
 from alerts import AlertManager  # noqa: E402
-from database import initialize_database, save_incident  # noqa: E402
+from database import initialize_database, save_incident, update_ai_result  # noqa: E402
 from live_status import LiveWriter  # noqa: E402
 from ppe_detector import PPEDetector  # noqa: E402
 from safety_monitor import SafetyMonitor  # noqa: E402
@@ -50,9 +50,39 @@ def parse_args(argv=None):
                         help="do not write incidents to the database")
     parser.add_argument("--no-alerts", action="store_true",
                         help="turn off sound / Telegram alerts")
+    parser.add_argument("--no-ai", action="store_true",
+                        help="turn off the AI (Gemini) verification of incidents")
     parser.add_argument("--draw-zone", action="store_true",
                         help="click the corners of a new restricted zone before monitoring")
     return parser.parse_args(argv)
+
+
+def fit_width(frame, max_width):
+    """
+    Shrink very large frames (e.g. 4K video) before anything else.
+    The detector looks at 480-640 px anyway, so accuracy is unchanged,
+    but drawing, the video window, snapshots and the dashboard feed get
+    much faster. max_width 0 = never resize.
+    """
+    height, width = frame.shape[:2]
+    if not max_width or width <= max_width:
+        return frame
+    scale = max_width / width
+    return cv2.resize(frame, (max_width, round(height * scale)), interpolation=cv2.INTER_AREA)
+
+
+def make_verifier(config, args, alert):
+    """Start the background AI check if it is switched on and a key exists."""
+    if args.no_ai or args.no_log or not config.get("ai", {}).get("enabled", False):
+        return None
+    from ai_verifier import AIVerifier, VerificationQueue
+    verifier = AIVerifier(config)
+    if not verifier.ready:
+        print("AI verification is on but no Gemini API key was found - run  python setup_ai.py. "
+              "Continuing without the AI check.")
+        return None
+    print(f"AI verification on (model {verifier.model}).")
+    return VerificationQueue(config, verifier=verifier, store=update_ai_result, alert=alert)
 
 
 def resolve_source(source):
@@ -239,8 +269,10 @@ def main(argv=None):
         config["incidents"]["cooldown_seconds"] = 0
 
     alert = None if (args.no_alerts or kind == "images") else AlertManager(config)
+    verifier = make_verifier(config, args, alert)
     monitor = SafetyMonitor(
-        config, detector, save_incident=None if args.no_log else save_incident, alert=alert
+        config, detector, save_incident=None if args.no_log else save_incident, alert=alert,
+        verifier=verifier,
     )
 
     live_cfg = config["live"]
@@ -254,6 +286,7 @@ def main(argv=None):
     fps = None
     frame_times = deque(maxlen=30)   # FPS over the last 30 frames (ignores model start-up)
     image_delay = int(config["camera"]["image_delay_ms"])
+    max_width = int(config["camera"].get("max_input_width", 1280) or 0)
 
     if kind == "images":
         def frames():
@@ -272,6 +305,7 @@ def main(argv=None):
 
     try:
         for frame, label in frame_source:
+            frame = fit_width(frame, max_width)
             annotated, result = monitor.process(frame, source_label=label, fps=fps)
 
             frame_times.append(time.perf_counter())
@@ -325,6 +359,12 @@ def main(argv=None):
             writer.release()
         if display:
             cv2.destroyAllWindows()
+        if verifier is not None:
+            verifier.close()
+            counts = verifier.summary()
+            checked = {k: v for k, v in counts.items() if v and k != "skipped"}
+            if checked:
+                print("AI verification:", ", ".join(f"{k} {v}" for k, v in checked.items()))
 
     print(f"Industrial Safety System stopped. Frames: {frame_count}, incidents logged: {incidents}")
     return 0

@@ -1,0 +1,765 @@
+{
+ "002551_jpg.rf.5bd738572ebd5247f4e9e0fffa3f6e9d.jpg|(0.0, 29.5, 43.1, 142.7)": {
+  "is_real_person": true,
+  "hardhat": "worn",
+  "vest": "missing",
+  "mask": "missing",
+  "description": "The worker is wearing a hardhat but is missing a high-visibility vest while working with a tool."
+ },
+ "002551_jpg.rf.5bd738572ebd5247f4e9e0fffa3f6e9d.jpg|(69.6, 56.6, 104.7, 132.0)": {
+  "is_real_person": true,
+  "hardhat": "worn",
+  "vest": "missing",
+  "mask": "missing",
+  "description": "Worker wearing a yellow hardhat and dark shirt is missing a high-visibility safety vest."
+ },
+ "002551_jpg.rf.5bd738572ebd5247f4e9e0fffa3f6e9d.jpg|(146.6, 13.7, 300.5, 299.5)": {
+  "is_real_person": true,
+  "hardhat": "worn",
+  "vest": "missing",
+  "mask": "missing",
+  "description": "Worker wearing a yellow hardhat is shoveling concrete without a high-visibility safety vest."
+ },
+ "004063_jpg.rf.e2460e728566ccae753f61eb6229365b.jpg|(3.6, 112.9, 148.2, 333.0)": {
+  "is_real_person": true,
+  "hardhat": "worn",
+  "vest": "missing",
+  "mask": "not_visible",
+  "description": "Worker is wearing a yellow hardhat but is missing a high-visibility safety vest over their jacket."
+ },
+ "004063_jpg.rf.e2460e728566ccae753f61eb6229365b.jpg|(145.0, 143.9, 206.5, 332.0)": {
+  "is_real_person": true,
+  "hardhat": "worn",
+  "vest": "missing",
+  "mask": "not_visible",
+  "description": "Worker is wearing a hardhat and a tool belt but is missing a high-visibility vest."
+ },
+ "004063_jpg.rf.e2460e728566ccae753f61eb6229365b.jpg|(391.0, 224.2, 423.9, 311.1)": {
+  "is_real_person": true,
+  "hardhat": "missing",
+  "vest": "missing",
+  "mask": "not_visible",
+  "description": "The person is wearing dark clothing without a hardhat or high-visibility safety vest."
+ },
+ "004763_jpg.rf.410a4625a19f79c7d8f150bc563e2142.jpg|(0.3, 25.0, 246.2, 286.0)": {
+  "is_real_person": true,
+  "hardhat": "worn",
+  "vest": "missing",
+  "mask": "missing",
+  "description": "Worker in the foreground is wearing a hardhat and a dark jacket, but no high-visibility vest."
+ },
+ "004763_jpg.rf.410a4625a19f79c7d8f150bc563e2142.jpg|(147.2, 57.6, 251.0, 284.9)": {
+  "is_real_person": true,
+  "hardhat": "worn",
+  "vest": "not_visible",
+  "mask": "missing",
+  "description": "Worker is wearing a yellow hardhat and safety glasses, but the vest is not visible."
+ },
+ "004763_jpg.rf.410a4625a19f79c7d8f150bc563e2142.jpg|(248.7, 34.0, 418.8, 285.5)": {
+  "is_real_person": true,
+  "hardhat": "worn",
+  "vest": "missing",
+  "mask": "missing",
+  "description": "The person inside the blue rectangle is wearing a white hardhat and a white shirt with a tie, but no high-visibility vest."
+ },
+ "006463_jpg.rf.c79ffd2fa1b5f38b20014cb1e244f23b.jpg|(34.3, 119.6, 108.8, 332.0)": {
+  "is_real_person": true,
+  "hardhat": "worn",
+  "vest": "missing",
+  "mask": "missing",
+  "description": "Worker wearing a hardhat but missing a high-visibility safety vest."
+ },
+ "006463_jpg.rf.c79ffd2fa1b5f38b20014cb1e244f23b.jpg|(97.9, 139.1, 152.0, 305.1)": {
+  "is_real_person": true,
+  "hardhat": "worn",
+  "vest": "missing",
+  "mask": "missing",
+  "description": "Worker wearing a hardhat and a dark jacket without a high-visibility vest."
+ },
+ "006463_jpg.rf.c79ffd2fa1b5f38b20014cb1e244f23b.jpg|(173.4, 128.8, 227.1, 331.9)": {
+  "is_real_person": true,
+  "hardhat": "worn",
+  "vest": "missing",
+  "mask": "missing",
+  "description": "The person inside the blue rectangle is wearing a hardhat but is missing a high-visibility safety vest."
+ },
+ "006463_jpg.rf.c79ffd2fa1b5f38b20014cb1e244f23b.jpg|(208.0, 130.3, 263.6, 321.6)": {
+  "is_real_person": true,
+  "hardhat": "worn",
+  "vest": "missing",
+  "mask": "missing",
+  "description": "Worker wearing a red hardhat and a dark jacket is missing a high-visibility safety vest."
+ },
+ "006463_jpg.rf.c79ffd2fa1b5f38b20014cb1e244f23b.jpg|(277.6, 135.9, 332.2, 321.5)": {
+  "is_real_person": true,
+  "hardhat": "worn",
+  "vest": "missing",
+  "mask": "missing",
+  "description": "Worker is wearing a red hardhat and a dark puffer jacket, but is missing a high-visibility safety vest."
+ },
+ "006463_jpg.rf.c79ffd2fa1b5f38b20014cb1e244f23b.jpg|(381.7, 136.9, 448.6, 331.8)": {
+  "is_real_person": true,
+  "hardhat": "worn",
+  "vest": "missing",
+  "mask": "missing",
+  "description": "Worker wearing a red hardhat and black jacket is missing a safety vest."
+ },
+ "006463_jpg.rf.c79ffd2fa1b5f38b20014cb1e244f23b.jpg|(465.3, 165.7, 499.8, 259.7)": {
+  "is_real_person": true,
+  "hardhat": "worn",
+  "vest": "missing",
+  "mask": "missing",
+  "description": "Worker wearing a yellow hardhat and a dark jacket, but missing a high-visibility safety vest."
+ },
+ "2008_008320_jpg.rf.0fe5381e498ddc788258ef9477be5f31.jpg|(141.0, 49.8, 283.4, 304.5)": {
+  "is_real_person": true,
+  "hardhat": "missing",
+  "vest": "missing",
+  "mask": "missing",
+  "description": "A person is standing outdoors holding bicycle handles while wearing casual clothing without a hard hat or high-visibility vest."
+ },
+ "2009_000059_jpg.rf.4a881325a091f387dabd9432e00997c2.jpg|(123.2, 69.8, 349.0, 302.7)": {
+  "is_real_person": true,
+  "hardhat": "missing",
+  "vest": "missing",
+  "mask": "missing",
+  "description": "An infant is seated on an armchair without a hard hat, safety vest, or face mask."
+ },
+ "bookstore_44_08_flickr_jpg.rf.e06e411fa8efb553189971f534477b46.jpg|(159.1, 134.1, 248.7, 451.0)": {
+  "is_real_person": false,
+  "hardhat": "missing",
+  "vest": "missing",
+  "mask": "missing",
+  "description": "This is a cardboard cutout of a person standing in a room."
+ },
+ "class1_150_jpg.rf.cb4c32efab60a03504eb3d286c89bfcd.jpg|(488.2, 1499.8, 1100.5, 2762.9)": {
+  "is_real_person": true,
+  "hardhat": "worn",
+  "vest": "missing",
+  "mask": "missing",
+  "description": "Worker on ladder wearing a hardhat but missing a safety vest."
+ },
+ "class1_150_jpg.rf.cb4c32efab60a03504eb3d286c89bfcd.jpg|(1071.4, 9.6, 1922.1, 1870.0)": {
+  "is_real_person": true,
+  "hardhat": "missing",
+  "vest": "missing",
+  "mask": "not_visible",
+  "description": "A worker is standing on a ladder without a hard hat or high-visibility safety vest."
+ },
+ "class2_145_jpg.rf.454be2683cab3bc65ced5950a1599026.jpg|(251.8, 105.0, 729.0, 915.8)": {
+  "is_real_person": true,
+  "hardhat": "missing",
+  "vest": "missing",
+  "mask": "missing",
+  "description": "Worker on a ladder is not wearing a hard hat and safety vest."
+ },
+ "class2_145_jpg.rf.454be2683cab3bc65ced5950a1599026.jpg|(819.9, 505.1, 1080.0, 1205.9)": {
+  "is_real_person": true,
+  "hardhat": "missing",
+  "vest": "missing",
+  "mask": "missing",
+  "description": "The person is not wearing a hard hat or safety vest."
+ },
+ "Image36_jpg.rf.1c2e0fcc187a895b54db2c8cd5e28559.jpg|(18.8, 200.1, 169.1, 400.7)": {
+  "is_real_person": true,
+  "hardhat": "not_visible",
+  "vest": "missing",
+  "mask": "not_visible",
+  "description": "Person inside the rectangle is crouching and handling a hammer without a high-visibility vest or hardhat."
+ },
+ "Image36_jpg.rf.1c2e0fcc187a895b54db2c8cd5e28559.jpg|(21.4, 255.9, 169.3, 397.1)": {
+  "is_real_person": true,
+  "hardhat": "not_visible",
+  "vest": "not_visible",
+  "mask": "not_visible",
+  "description": "The person is crouching down and working with a wooden plank, but their head and torso are not visible in the frame."
+ },
+ "Image36_jpg.rf.1c2e0fcc187a895b54db2c8cd5e28559.jpg|(171.7, 0.0, 415.4, 166.2)": {
+  "is_real_person": true,
+  "hardhat": "worn",
+  "vest": "missing",
+  "mask": "not_visible",
+  "description": "The worker inside the blue rectangle wears a yellow hardhat and a red jacket without a visible high-visibility safety vest."
+ },
+ "IMG_0871_MOV-12_jpg.rf.87a12b44deb6ece372aabea0bbeeb4b4.jpg|(0.0, 305.7, 1076.9, 1919.3)": {
+  "is_real_person": true,
+  "hardhat": "missing",
+  "vest": "missing",
+  "mask": "worn",
+  "description": "The person is wearing a mask but is missing both a hard hat and a high-visibility safety vest."
+ },
+ "IMG_0871_mp4-11_jpg.rf.850f18fbb71d303446ca30f6dbe36702.jpg|(2.1, 376.7, 1080.0, 1920.0)": {
+  "is_real_person": true,
+  "hardhat": "missing",
+  "vest": "missing",
+  "mask": "worn",
+  "description": "The person is wearing a face mask but is missing a hard hat and safety vest."
+ },
+ "IMG_0871_mp4-23_jpg.rf.0bebe9829ac70575a7003af958fbb714.jpg|(2.9, 398.6, 1080.0, 1918.7)": {
+  "is_real_person": true,
+  "hardhat": "missing",
+  "vest": "missing",
+  "mask": "worn",
+  "description": "The person is wearing a face mask but lacks a hard hat and high-visibility safety vest."
+ },
+ "IMG_3100_mp4-12_jpg.rf.5860d52407636b26b7ae5a70cce282dd.jpg|(0.0, 332.9, 1077.3, 1918.5)": {
+  "is_real_person": true,
+  "hardhat": "missing",
+  "vest": "missing",
+  "mask": "worn",
+  "description": "The person is wearing a mask but is missing a hard hat and safety vest."
+ },
+ "IMG_3100_mp4-9_jpg.rf.9d482049e29309fc8bcf1b12cd069e0c.jpg|(0.0, 332.8, 1080.0, 1919.5)": {
+  "is_real_person": true,
+  "hardhat": "missing",
+  "vest": "missing",
+  "mask": "worn",
+  "description": "Person inside the rectangle is wearing a face mask but lacks a hard hat and safety vest."
+ },
+ "IMG_3103_mp4-9_jpg.rf.17ea7a86e656d3376066554714a983a3.jpg|(0.0, 473.6, 1080.0, 1920.0)": {
+  "is_real_person": true,
+  "hardhat": "missing",
+  "vest": "missing",
+  "mask": "worn",
+  "description": "The person is wearing headphones and a face mask, but lacks a hard hat and safety vest."
+ },
+ "maksssksksss17_png_jpg.rf.12bc62338b592bc4610d6ccaab6848c2.jpg|(0.4, 147.2, 287.9, 400.0)": {
+  "is_real_person": true,
+  "hardhat": "missing",
+  "vest": "not_visible",
+  "mask": "worn",
+  "description": "Person inside the frame is not wearing a hardhat and the safety vest is not visible."
+ },
+ "Movie-on-10-31-22-at-10_08-AM_mov-20_jpg.rf.cca4929360c5f0f36fa49c6f77b93e79.jpg|(309.5, 82.9, 1213.6, 1079.5)": {
+  "is_real_person": true,
+  "hardhat": "missing",
+  "vest": "missing",
+  "mask": "worn",
+  "description": "The person inside the blue rectangle is missing both a hard hat and a high-visibility safety vest, but is wearing a face mask."
+ },
+ "Movie-on-10-31-22-at-10_08-AM_mov-24_jpg.rf.e3a203b2ec7aea2377570bcd2f4fcbe8.jpg|(300.7, 47.3, 1194.5, 1079.3)": {
+  "is_real_person": true,
+  "hardhat": "missing",
+  "vest": "missing",
+  "mask": "worn",
+  "description": "The person is wearing a face mask but lacks a hard hat and high-visibility vest."
+ },
+ "NX_img_177_jpg.rf.9b96a7d52ad366ca6170b91d517a652a.jpg|(104.2, 268.0, 371.1, 675.8)": {
+  "is_real_person": true,
+  "hardhat": "missing",
+  "vest": "missing",
+  "mask": "worn",
+  "description": "Worker wearing a pink shirt and face mask is missing a hardhat and safety vest."
+ },
+ "NX_img_177_jpg.rf.9b96a7d52ad366ca6170b91d517a652a.jpg|(187.6, 0.0, 430.1, 318.4)": {
+  "is_real_person": true,
+  "hardhat": "worn",
+  "vest": "missing",
+  "mask": "worn",
+  "description": "Worker wearing a hard hat and mask but missing a high-visibility safety vest."
+ },
+ "NX_img_177_jpg.rf.9b96a7d52ad366ca6170b91d517a652a.jpg|(885.7, 98.9, 1020.1, 539.1)": {
+  "is_real_person": true,
+  "hardhat": "missing",
+  "vest": "missing",
+  "mask": "not_visible",
+  "description": "Person inside the blue rectangle is not wearing a hard hat or high-visibility safety vest."
+ },
+ "ppe_0018_jpg.rf.511c3c02659e5b31c92097714be13c2a.jpg|(391.7, 76.5, 571.9, 600.0)": {
+  "is_real_person": true,
+  "hardhat": "worn",
+  "vest": "missing",
+  "mask": "missing",
+  "description": "The person inside the blue rectangle wears a hardhat but is missing a high-visibility vest and a face mask."
+ },
+ "RPReplay_Final1667001201_MP4-100_jpg.rf.5730ab63604d0efd67b123f33f2e9e65.jpg|(0.0, 1.4, 881.6, 859.6)": {
+  "is_real_person": true,
+  "hardhat": "missing",
+  "vest": "missing",
+  "mask": "worn",
+  "description": "Worker is wearing a face mask but lacks a hard hat and safety vest."
+ },
+ "thumbnail-ba5c72edb320b49a69e86b05775c49b2-scaled-1_jpeg_jpg.rf.b16686a0d53c9d716bca33b9a1421a6c.jpg|(0.4, 95.4, 116.2, 471.4)": {
+  "is_real_person": true,
+  "hardhat": "missing",
+  "vest": "missing",
+  "mask": "worn",
+  "description": "A person in a blue rectangle is wearing a face mask but lacks a hard hat and safety vest."
+ },
+ "thumbnail-ba5c72edb320b49a69e86b05775c49b2-scaled-1_jpeg_jpg.rf.b16686a0d53c9d716bca33b9a1421a6c.jpg|(89.8, 87.5, 222.7, 504.9)": {
+  "is_real_person": true,
+  "hardhat": "missing",
+  "vest": "missing",
+  "mask": "worn",
+  "description": "The person inside the blue rectangle is wearing a face mask but lacks a hard hat and safety vest."
+ },
+ "thumbnail-ba5c72edb320b49a69e86b05775c49b2-scaled-1_jpeg_jpg.rf.b16686a0d53c9d716bca33b9a1421a6c.jpg|(222.7, 101.6, 326.0, 413.0)": {
+  "is_real_person": true,
+  "hardhat": "missing",
+  "vest": "missing",
+  "mask": "worn",
+  "description": "The person inside the blue rectangle is wearing a mask but is missing a hard hat and safety vest."
+ },
+ "thumbnail-ba5c72edb320b49a69e86b05775c49b2-scaled-1_jpeg_jpg.rf.b16686a0d53c9d716bca33b9a1421a6c.jpg|(324.4, 40.8, 483.4, 567.1)": {
+  "is_real_person": true,
+  "hardhat": "missing",
+  "vest": "missing",
+  "mask": "worn",
+  "description": "The person inside the blue rectangle is wearing a green face mask but is missing both a hard hat and a high-visibility vest."
+ },
+ "thumbnail-ba5c72edb320b49a69e86b05775c49b2-scaled-1_jpeg_jpg.rf.b16686a0d53c9d716bca33b9a1421a6c.jpg|(433.9, 44.2, 652.2, 678.2)": {
+  "is_real_person": true,
+  "hardhat": "missing",
+  "vest": "missing",
+  "mask": "worn",
+  "description": "The person inside the blue rectangle is wearing a face mask but is missing a hard hat and safety vest."
+ },
+ "thumbnail-ba5c72edb320b49a69e86b05775c49b2-scaled-1_jpeg_jpg.rf.b16686a0d53c9d716bca33b9a1421a6c.jpg|(648.7, 58.3, 808.3, 683.0)": {
+  "is_real_person": true,
+  "hardhat": "missing",
+  "vest": "missing",
+  "mask": "worn",
+  "description": "A woman wearing a face mask is standing indoors without a hard hat or safety vest."
+ },
+ "thumbnail-ba5c72edb320b49a69e86b05775c49b2-scaled-1_jpeg_jpg.rf.b16686a0d53c9d716bca33b9a1421a6c.jpg|(833.8, 0.0, 1025.0, 679.9)": {
+  "is_real_person": true,
+  "hardhat": "missing",
+  "vest": "missing",
+  "mask": "worn",
+  "description": "The person is wearing a cap and a face mask, but lacks a hard hat and safety vest."
+ },
+ "youtube-114_jpg.rf.a9d456339b4e635ab421dac53a5b63a5.jpg|(254.1, 2.6, 750.7, 617.4)": {
+  "is_real_person": true,
+  "hardhat": "missing",
+  "vest": "missing",
+  "mask": "missing",
+  "description": "Worker is not wearing a hardhat, safety vest, or face mask while carrying equipment."
+ },
+ "youtube-126_jpg.rf.07505a2ce27845b52fc02bfad53cca1d.jpg|(645.0, 217.7, 767.5, 535.2)": {
+  "is_real_person": true,
+  "hardhat": "missing",
+  "vest": "missing",
+  "mask": "not_visible",
+  "description": "The operator inside the vehicle is wearing a standard cap instead of a hard hat and a t-shirt instead of a high-visibility safety vest."
+ },
+ "youtube-192_jpg.rf.d91f430ca4742d754b0d8c284f3757bf.jpg|(300.0, 84.0, 762.1, 715.9)": {
+  "is_real_person": true,
+  "hardhat": "missing",
+  "vest": "missing",
+  "mask": "missing",
+  "description": "Worker without a hard hat or vest is holding a respirator mask in hand."
+ },
+ "youtube-213_jpg.rf.1c304887b39faf381b831a88e797f0b3.jpg|(955.7, 457.3, 1075.6, 638.4)": {
+  "is_real_person": true,
+  "hardhat": "worn",
+  "vest": "worn",
+  "mask": "not_visible",
+  "description": "The worker is wearing both a yellow hard hat and a high-visibility vest while operating machinery."
+ },
+ "youtube-263_jpg.rf.3c391734b4834663c768295fdb1069ba.jpg|(354.3, 0.5, 775.1, 688.1)": {
+  "is_real_person": true,
+  "hardhat": "worn",
+  "vest": "missing",
+  "mask": "not_visible",
+  "description": "Worker wearing a yellow hardhat and red shirt is missing a high-visibility vest."
+ },
+ "000005_jpg.rf.1bb99d3b4ae42335e2225f5a04c63246.jpg|(11.5, 59.4, 102.6, 239.0)": {
+  "is_real_person": true,
+  "hardhat": "worn",
+  "vest": "not_visible",
+  "mask": "missing",
+  "description": "Worker is wearing a red hardhat while working at heights, but no face mask or safety vest is visible."
+ },
+ "004063_jpg.rf.e2460e728566ccae753f61eb6229365b.jpg|(220.8, 224.6, 249.0, 311.9)": {
+  "is_real_person": true,
+  "hardhat": "worn",
+  "vest": "missing",
+  "mask": "not_visible",
+  "description": "Worker wearing a hardhat and dark clothing is missing a high-visibility vest."
+ },
+ "006463_jpg.rf.c79ffd2fa1b5f38b20014cb1e244f23b.jpg|(161.3, 125.7, 220.2, 330.1)": {
+  "is_real_person": true,
+  "hardhat": "worn",
+  "vest": "missing",
+  "mask": "missing",
+  "description": "Worker wearing a red hardhat and a dark jacket, but missing a high-visibility vest."
+ },
+ "006463_jpg.rf.c79ffd2fa1b5f38b20014cb1e244f23b.jpg|(369.3, 145.7, 400.5, 290.8)": {
+  "is_real_person": true,
+  "hardhat": "worn",
+  "vest": "missing",
+  "mask": "missing",
+  "description": "Worker wears a red hardhat but is missing a high-visibility vest and face mask."
+ },
+ "006672_jpg.rf.04540d5f9c660a0db331f7c7986f7646.jpg|(220.7, 207.2, 265.6, 333.0)": {
+  "is_real_person": true,
+  "hardhat": "worn",
+  "vest": "worn",
+  "mask": "not_visible",
+  "description": "Worker wearing a white hardhat and a high-visibility yellow vest."
+ },
+ "006672_jpg.rf.04540d5f9c660a0db331f7c7986f7646.jpg|(221.8, 206.6, 312.7, 333.0)": {
+  "is_real_person": true,
+  "hardhat": "worn",
+  "vest": "worn",
+  "mask": "not_visible",
+  "description": "Person inside the blue rectangle is wearing a hardhat and a visitor vest."
+ },
+ "0_jpg.rf.c3156a99ab5544d119ea41e81d77353b.jpg|(89.2, 204.4, 112.8, 267.8)": {
+  "is_real_person": true,
+  "hardhat": "missing",
+  "vest": "worn",
+  "mask": "missing",
+  "description": "Worker is wearing a high-visibility safety vest but is missing a hardhat."
+ },
+ "0_jpg.rf.c3156a99ab5544d119ea41e81d77353b.jpg|(108.9, 203.9, 138.7, 282.5)": {
+  "is_real_person": true,
+  "hardhat": "worn",
+  "vest": "missing",
+  "mask": "not_visible",
+  "description": "The person inside the blue rectangle is wearing a hardhat but lacks a high-visibility vest."
+ },
+ "0_jpg.rf.c3156a99ab5544d119ea41e81d77353b.jpg|(110.8, 201.9, 138.4, 261.8)": {
+  "is_real_person": true,
+  "hardhat": "worn",
+  "vest": "missing",
+  "mask": "not_visible",
+  "description": "The worker is wearing a hardhat but missing a high-visibility vest."
+ },
+ "2008_008320_jpg.rf.0fe5381e498ddc788258ef9477be5f31.jpg|(169.4, 0.0, 204.1, 34.2)": {
+  "is_real_person": true,
+  "hardhat": "not_visible",
+  "vest": "not_visible",
+  "mask": "not_visible",
+  "description": "Only the legs of a person are visible in the image."
+ },
+ "2008_008519_jpg.rf.1e6fe32d178d6af7efa825f1fad669ef.jpg|(16.9, 179.1, 59.0, 305.5)": {
+  "is_real_person": true,
+  "hardhat": "worn",
+  "vest": "worn",
+  "mask": "not_visible",
+  "description": "The worker is wearing a hardhat and a high-visibility yellow jacket."
+ },
+ "2008_008519_jpg.rf.1e6fe32d178d6af7efa825f1fad669ef.jpg|(45.0, 178.0, 80.1, 302.1)": {
+  "is_real_person": true,
+  "hardhat": "worn",
+  "vest": "worn",
+  "mask": "not_visible",
+  "description": "The worker inside the blue box is wearing a hardhat and a high-visibility yellow vest."
+ },
+ "2009_000496_jpg.rf.7584e95cbd415eb7f38d2c206bfbabff.jpg|(0.0, 0.0, 127.1, 62.3)": {
+  "is_real_person": true,
+  "hardhat": "not_visible",
+  "vest": "not_visible",
+  "mask": "not_visible",
+  "description": "Only the legs and feet of a person are visible in the image."
+ },
+ "2009_000496_jpg.rf.7584e95cbd415eb7f38d2c206bfbabff.jpg|(69.6, 0.0, 401.7, 351.1)": {
+  "is_real_person": false,
+  "hardhat": "not_visible",
+  "vest": "not_visible",
+  "mask": "not_visible",
+  "description": "The detection box contains an animal, not a human being."
+ },
+ "2009_000496_jpg.rf.7584e95cbd415eb7f38d2c206bfbabff.jpg|(79.1, 0.8, 182.7, 55.7)": {
+  "is_real_person": true,
+  "hardhat": "not_visible",
+  "vest": "not_visible",
+  "mask": "not_visible",
+  "description": "Only the lower legs and feet of a person are visible in the image frame."
+ },
+ "2009_000496_jpg.rf.7584e95cbd415eb7f38d2c206bfbabff.jpg|(282.7, 0.9, 499.5, 330.3)": {
+  "is_real_person": true,
+  "hardhat": "not_visible",
+  "vest": "not_visible",
+  "mask": "not_visible",
+  "description": "Only the lower legs of a person are visible in the image."
+ },
+ "777_jpg.rf.5c44b1fb7e427997829786484bb0bdfd.jpg|(33.1, 84.2, 43.2, 115.9)": {
+  "is_real_person": false,
+  "hardhat": "not_visible",
+  "vest": "not_visible",
+  "mask": "not_visible",
+  "description": "The detection region contains unclear artifacts with no visible human person."
+ },
+ "777_jpg.rf.5c44b1fb7e427997829786484bb0bdfd.jpg|(42.0, 79.7, 52.6, 111.0)": {
+  "is_real_person": true,
+  "hardhat": "not_visible",
+  "vest": "worn",
+  "mask": "not_visible",
+  "description": "The person inside the blue rectangle is wearing a high-visibility vest."
+ },
+ "class2_131_jpg.rf.17b004aaca2dd1e0bc3d1eab342d2dda.jpg|(310.8, 77.5, 619.7, 744.6)": {
+  "is_real_person": true,
+  "hardhat": "missing",
+  "vest": "missing",
+  "mask": "missing",
+  "description": "Worker on a ladder is not wearing a hardhat, safety vest, or face mask."
+ },
+ "Image36_jpg.rf.1c2e0fcc187a895b54db2c8cd5e28559.jpg|(0.0, 166.3, 33.8, 254.6)": {
+  "is_real_person": false,
+  "hardhat": "not_visible",
+  "vest": "not_visible",
+  "mask": "not_visible",
+  "description": "The image region is blurry and unclear, showing no distinguishable human features or safety equipment."
+ },
+ "Image36_jpg.rf.1c2e0fcc187a895b54db2c8cd5e28559.jpg|(0.7, 0.0, 172.6, 165.7)": {
+  "is_real_person": true,
+  "hardhat": "not_visible",
+  "vest": "worn",
+  "mask": "not_visible",
+  "description": "Worker is wearing a high-visibility vest, but the head and hardhat are not visible within the frame."
+ },
+ "Image36_jpg.rf.1c2e0fcc187a895b54db2c8cd5e28559.jpg|(313.6, 1.6, 416.0, 166.4)": {
+  "is_real_person": true,
+  "hardhat": "missing",
+  "vest": "not_visible",
+  "mask": "not_visible",
+  "description": "The person inside the blue rectangle is not wearing a hardhat."
+ },
+ "IMG_5846_jpg.rf.15362f67eed210feb10177c113e1785f.jpg|(200.4, 280.7, 266.3, 587.0)": {
+  "is_real_person": true,
+  "hardhat": "worn",
+  "vest": "worn",
+  "mask": "missing",
+  "description": "The person inside the blue rectangle is wearing a hardhat and a safety vest."
+ },
+ "IMG_5846_jpg.rf.15362f67eed210feb10177c113e1785f.jpg|(220.8, 301.9, 274.3, 606.0)": {
+  "is_real_person": true,
+  "hardhat": "not_visible",
+  "vest": "worn",
+  "mask": "missing",
+  "description": "Worker wearing a high-visibility vest stands in the group."
+ },
+ "IMG_5846_jpg.rf.15362f67eed210feb10177c113e1785f.jpg|(321.5, 301.7, 422.3, 605.6)": {
+  "is_real_person": true,
+  "hardhat": "worn",
+  "vest": "worn",
+  "mask": "missing",
+  "description": "The person inside the blue rectangle is wearing a hardhat, high-visibility vest, and safety glasses."
+ },
+ "IMG_5846_jpg.rf.15362f67eed210feb10177c113e1785f.jpg|(349.8, 296.5, 435.5, 600.2)": {
+  "is_real_person": true,
+  "hardhat": "worn",
+  "vest": "worn",
+  "mask": "missing",
+  "description": "Worker wearing a blue hardhat, safety vest, and glasses, but no face mask."
+ },
+ "IMG_5846_jpg.rf.15362f67eed210feb10177c113e1785f.jpg|(396.3, 300.2, 477.2, 588.2)": {
+  "is_real_person": true,
+  "hardhat": "worn",
+  "vest": "worn",
+  "mask": "missing",
+  "description": "The person inside the blue rectangle is wearing a hardhat and a high-visibility vest."
+ },
+ "IMG_5846_jpg.rf.15362f67eed210feb10177c113e1785f.jpg|(444.7, 297.5, 544.0, 598.6)": {
+  "is_real_person": true,
+  "hardhat": "worn",
+  "vest": "worn",
+  "mask": "missing",
+  "description": "Worker is wearing a hardhat and high-visibility vest, but no face mask is present."
+ },
+ "IMG_5846_jpg.rf.15362f67eed210feb10177c113e1785f.jpg|(530.5, 290.1, 645.5, 609.0)": {
+  "is_real_person": true,
+  "hardhat": "worn",
+  "vest": "worn",
+  "mask": "missing",
+  "description": "The person inside the blue rectangle is wearing a hardhat and a high-visibility vest."
+ },
+ "IMG_5846_jpg.rf.15362f67eed210feb10177c113e1785f.jpg|(658.5, 301.0, 762.9, 618.3)": {
+  "is_real_person": true,
+  "hardhat": "worn",
+  "vest": "worn",
+  "mask": "missing",
+  "description": "The person inside the blue rectangle is wearing a hardhat and a reflective vest correctly."
+ },
+ "IMG_5846_jpg.rf.15362f67eed210feb10177c113e1785f.jpg|(724.5, 289.3, 792.0, 575.1)": {
+  "is_real_person": true,
+  "hardhat": "worn",
+  "vest": "worn",
+  "mask": "missing",
+  "description": "The person inside the blue rectangle is wearing a hardhat and a high-visibility vest."
+ },
+ "IMG_5846_jpg.rf.15362f67eed210feb10177c113e1785f.jpg|(746.6, 290.4, 798.9, 566.9)": {
+  "is_real_person": true,
+  "hardhat": "worn",
+  "vest": "worn",
+  "mask": "missing",
+  "description": "The person inside the blue rectangle is wearing a hardhat and high-visibility vest."
+ },
+ "IMG_5846_jpg.rf.15362f67eed210feb10177c113e1785f.jpg|(765.6, 303.3, 864.7, 615.8)": {
+  "is_real_person": true,
+  "hardhat": "worn",
+  "vest": "worn",
+  "mask": "missing",
+  "description": "The person inside the blue rectangle is wearing both a hardhat and a high-visibility vest correctly."
+ },
+ "IMG_5846_jpg.rf.15362f67eed210feb10177c113e1785f.jpg|(842.3, 294.8, 946.8, 615.9)": {
+  "is_real_person": true,
+  "hardhat": "worn",
+  "vest": "worn",
+  "mask": "missing",
+  "description": "Worker is wearing a hardhat and high-visibility vest, but no face mask."
+ },
+ "IMG_5846_jpg.rf.15362f67eed210feb10177c113e1785f.jpg|(923.6, 297.3, 1034.9, 642.8)": {
+  "is_real_person": true,
+  "hardhat": "worn",
+  "vest": "worn",
+  "mask": "missing",
+  "description": "The worker inside the blue rectangle is wearing a hardhat and a safety vest, but no face mask."
+ },
+ "IMG_5846_jpg.rf.15362f67eed210feb10177c113e1785f.jpg|(955.7, 260.9, 1048.4, 635.2)": {
+  "is_real_person": true,
+  "hardhat": "worn",
+  "vest": "worn",
+  "mask": "missing",
+  "description": "The person inside the blue rectangle is wearing a hardhat and high-visibility vest."
+ },
+ "Inside-merge_mov-58_jpg.rf.e112e78a097749f3e6af22755d01ff1d.jpg|(16.6, 307.7, 720.0, 1280.0)": {
+  "is_real_person": false,
+  "hardhat": "not_visible",
+  "vest": "not_visible",
+  "mask": "not_visible",
+  "description": "No person is visible within the blue rectangle."
+ },
+ "ppe_1073_jpg.rf.e74c8868ef475aa1fad1656d92f39bc2.jpg|(471.9, 985.2, 791.4, 2073.6)": {
+  "is_real_person": true,
+  "hardhat": "worn",
+  "vest": "worn",
+  "mask": "missing",
+  "description": "Worker wearing a hardhat and high-visibility vest."
+ },
+ "ppe_1073_jpg.rf.e74c8868ef475aa1fad1656d92f39bc2.jpg|(526.5, 989.3, 1091.8, 2276.9)": {
+  "is_real_person": true,
+  "hardhat": "worn",
+  "vest": "worn",
+  "mask": "missing",
+  "description": "Two workers standing on a metal roof wearing hardhats and high-visibility vests without face masks."
+ },
+ "ppe_1073_jpg.rf.e74c8868ef475aa1fad1656d92f39bc2.jpg|(679.2, 977.8, 1097.5, 2339.1)": {
+  "is_real_person": true,
+  "hardhat": "worn",
+  "vest": "worn",
+  "mask": "missing",
+  "description": "Worker wearing a white hardhat and high-visibility jacket while standing outdoors."
+ },
+ "ppe_1073_jpg.rf.e74c8868ef475aa1fad1656d92f39bc2.jpg|(692.7, 974.2, 945.5, 2276.5)": {
+  "is_real_person": true,
+  "hardhat": "worn",
+  "vest": "worn",
+  "mask": "missing",
+  "description": "Worker is wearing a white hardhat and an orange high-visibility jacket."
+ },
+ "ppe_1073_jpg.rf.e74c8868ef475aa1fad1656d92f39bc2.jpg|(2147.9, 1018.7, 2391.8, 1728.8)": {
+  "is_real_person": true,
+  "hardhat": "worn",
+  "vest": "worn",
+  "mask": "missing",
+  "description": "Worker wearing a hardhat and high-visibility vest."
+ },
+ "ppe_1073_jpg.rf.e74c8868ef475aa1fad1656d92f39bc2.jpg|(3156.9, 1055.9, 3332.8, 1972.5)": {
+  "is_real_person": true,
+  "hardhat": "worn",
+  "vest": "missing",
+  "mask": "missing",
+  "description": "Worker wearing a white hardhat and an orange vest is reviewing documentation on a roof."
+ },
+ "ppe_1073_jpg.rf.e74c8868ef475aa1fad1656d92f39bc2.jpg|(3213.8, 1109.4, 3514.4, 1979.4)": {
+  "is_real_person": true,
+  "hardhat": "worn",
+  "vest": "worn",
+  "mask": "missing",
+  "description": "Worker wearing a hardhat and high-visibility vest while standing on a corrugated metal deck."
+ },
+ "thumbnail-ba5c72edb320b49a69e86b05775c49b2-scaled-1_jpeg_jpg.rf.b16686a0d53c9d716bca33b9a1421a6c.jpg|(222.1, 97.6, 329.8, 549.7)": {
+  "is_real_person": true,
+  "hardhat": "missing",
+  "vest": "missing",
+  "mask": "worn",
+  "description": "The person inside the blue rectangle is wearing a face mask but lacks a hardhat and safety vest."
+ },
+ "youtube-186_jpg.rf.0551778c90d5e64b495990bba3d47278.jpg|(673.6, 113.5, 998.8, 669.6)": {
+  "is_real_person": true,
+  "hardhat": "worn",
+  "vest": "worn",
+  "mask": "missing",
+  "description": "Worker wearing a white hardhat and orange safety vest while handling wooden scaffolding elements."
+ },
+ "youtube-198_jpg.rf.6951fbcf0e024eae341a9f3ada877529.jpg|(820.6, 386.9, 910.6, 596.3)": {
+  "is_real_person": true,
+  "hardhat": "not_visible",
+  "vest": "worn",
+  "mask": "not_visible",
+  "description": "An operator inside the equipment cab is wearing a high-visibility vest, while the hardhat is not clearly visible."
+ },
+ "youtube-237_jpg.rf.a9e613ca784a07293b345ce2f20e4181.jpg|(897.5, 483.7, 962.1, 642.2)": {
+  "is_real_person": true,
+  "hardhat": "worn",
+  "vest": "missing",
+  "mask": "missing",
+  "description": "Worker wearing a hardhat while walking on site, but lacks a high-visibility safety vest."
+ },
+ "youtube-237_jpg.rf.a9e613ca784a07293b345ce2f20e4181.jpg|(899.2, 419.6, 966.7, 644.4)": {
+  "is_real_person": true,
+  "hardhat": "worn",
+  "vest": "missing",
+  "mask": "not_visible",
+  "description": "Worker wearing a white hardhat and a safety harness, but missing a high-visibility vest."
+ },
+ "youtube-263_jpg.rf.77b5f67c5a79c4747687953a0c91e2b3.jpg|(1541.9, 597.1, 1624.7, 708.0)": {
+  "is_real_person": true,
+  "hardhat": "missing",
+  "vest": "worn",
+  "mask": "not_visible",
+  "description": "Person sitting inside a vehicle wearing a high-visibility vest without a hardhat."
+ },
+ "youtube-263_jpg.rf.77b5f67c5a79c4747687953a0c91e2b3.jpg|(1560.8, 598.7, 1628.5, 702.4)": {
+  "is_real_person": true,
+  "hardhat": "missing",
+  "vest": "worn",
+  "mask": "not_visible",
+  "description": "Person sitting inside the vehicle wears a high-visibility vest but lacks a hardhat."
+ },
+ "youtube-471_jpg.rf.16318560f80348163d10309b3b053a86.jpg|(147.0, 0.0, 483.5, 699.8)": {
+  "is_real_person": true,
+  "hardhat": "not_visible",
+  "vest": "worn",
+  "mask": "not_visible",
+  "description": "Worker wearing a high-visibility vest and blue pants near scaffolding."
+ },
+ "youtube-472_jpg.rf.c3947e6a8ebc6d34f5ed433f3ee1337b.jpg|(5.3, 0.0, 301.6, 645.4)": {
+  "is_real_person": true,
+  "hardhat": "not_visible",
+  "vest": "worn",
+  "mask": "not_visible",
+  "description": "Worker is wearing a high-visibility safety vest, but the head and face are cut off from view."
+ },
+ "youtube-510_jpg.rf.dd4234f8e57692520a357530b0dd49a1.jpg|(66.6, 417.6, 513.8, 709.3)": {
+  "is_real_person": true,
+  "hardhat": "not_visible",
+  "vest": "not_visible",
+  "mask": "not_visible",
+  "description": "Only a gloved hand and forearm are visible within the blue rectangle."
+ },
+ "youtube-53_jpg.rf.8a037baf2c6c761814e41662dc518028.jpg|(664.6, 627.2, 697.5, 712.9)": {
+  "is_real_person": true,
+  "hardhat": "worn",
+  "vest": "missing",
+  "mask": "not_visible",
+  "description": "The worker is wearing a hardhat but is missing a high-visibility vest."
+ },
+ "youtube-53_jpg.rf.8a037baf2c6c761814e41662dc518028.jpg|(682.2, 627.5, 715.9, 720.0)": {
+  "is_real_person": true,
+  "hardhat": "worn",
+  "vest": "missing",
+  "mask": "missing",
+  "description": "Worker wearing a hardhat but missing a high-visibility vest."
+ },
+ "youtube-596_jpg.rf.86d917a4381b12798841f50679880f71.jpg|(0.0, 0.0, 1280.0, 572.3)": {
+  "is_real_person": true,
+  "hardhat": "missing",
+  "vest": "worn",
+  "mask": "not_visible",
+  "description": "Worker reads a lockout/tagout procedure manual wearing a safety vest but no hardhat."
+ }
+}
