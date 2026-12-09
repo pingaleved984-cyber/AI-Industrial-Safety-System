@@ -1,0 +1,23 @@
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Dataset images and labels are large - download from Roboflow (see README)
+datasets/train/
+datasets/valid/
+datasets/test/
+*.cache
+
+# Training run artefacts (keep only the final model and key plots)
+runs/ppe/safety_model/weights/last.pt
+runs/ppe/safety_model/train_batch*.jpg
+runs/ppe/safety_model/val_batch*.jpg
+runs/ppe_validation/
+runs/ppe_evaluation/validation/val_batch*.jpg
+
+# Runtime output
+detection/snapshots/
+detection/*_backup.db
+*.mp4
+_original_backup/

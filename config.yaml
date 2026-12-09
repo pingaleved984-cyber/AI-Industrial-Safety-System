@@ -1,0 +1,27 @@
+# AI-Powered Industrial Safety Intelligence System - configuration
+# Paths are relative to the project folder.
+
+model:
+  ppe_weights: runs/ppe/safety_model/weights/best.pt   # trained 25-class PPE model
+  person_conf: 0.35        # minimum confidence for a Person box
+  ppe_conf: 0.30           # minimum confidence for PPE / NO-PPE boxes
+  imgsz: 640
+
+# PPE items every worker must wear. Allowed: hardhat, vest, mask
+required_ppe: [hardhat, vest]
+
+# Restricted zone as a polygon in normalised coordinates (0-1 of frame width/height).
+# Default matches the original rectangle: x 55-95 %, y 25-90 %.
+restricted_zone:
+  name: RESTRICTED ZONE
+  polygon: [[0.55, 0.25], [0.95, 0.25], [0.95, 0.90], [0.55, 0.90]]
+
+incidents:
+  confirm_frames: 3          # condition must hold this many frames before it is logged
+  cooldown_seconds: 10       # minimum gap between two incidents of the same type
+  save_snapshots: true
+  snapshot_dir: detection/snapshots
+
+camera:
+  max_failed_reads: 30       # consecutive failed reads before reconnecting / stopping
+  image_delay_ms: 1500       # how long each still image is shown in folder mode
